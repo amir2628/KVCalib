@@ -38,6 +38,22 @@ and does not hit it. Until it's fixed upstream, either use Python 3.10-3.12 for 
 `[kvpress]` extra, or work around it locally with a one-line shim:
 `echo 'from shlex import quote' > "$(python3 -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")/pipes.py"`.
 
+**Known upstream limitation: `PyramidKVBackend` cannot run generation on non-CUDA
+hardware.** PyramidKV gives each transformer layer a different KV-cache length by
+design; `transformers`' `eager`/`sdpa`/`flex_attention` paths build one causal mask
+(sized for one assumed cache length) and reuse it for every layer, which crashes
+whenever a prompt/budget pair produces non-uniform per-layer lengths (common, not an
+edge case). Only `flash_attention_2`/`_3` are exempt, and both are hard-gated in
+`transformers` to CUDA/HIP/Cambricon-MLU hardware -- unavailable on Apple Silicon
+regardless of attention-kernel package. See
+[`docs/monotonicity_reports/pyramidkv_exact_match.md`](docs/monotonicity_reports/pyramidkv_exact_match.md)
+for the full investigation, including two remediation paths (PyTorch 2.13's MPS
+FlexAttention, the `mps-flash-attn` package) that were concretely tried and ruled out
+rather than assumed incompatible. `PyramidKVBackend` is implemented and its
+budget-to-ratio translation is correct -- this is a `kvpress`/`transformers`
+limitation on this hardware, not a bug in this project -- but it is excluded from
+Phase 2's coverage validation and cross-backend comparison as a result.
+
 Calibration and deployment require `kvpress` + `transformers` + `torch` and an actual
 model -- there is no synthetic substitute for "run the model," since the whole point
 is measuring eviction's real effect. The core calibration math
