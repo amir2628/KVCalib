@@ -1,0 +1,215 @@
+"""`Calibrator`: the Phase 1 public API tying backend + loss + CRC together."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from kvcalib.backends.base import Backend
+from kvcalib.core.result import CalibrationResult, RiskCurvePoint, render_guarantee
+from kvcalib.core.risk_control import ConformalRiskControl, RiskControlMethod
+from kvcalib.core.types import CalibrationPrompt
+from kvcalib.core.validation import (
+    MonotonicityViolationError,
+    check_minimum_calibration_size,
+    monotonicity_check,
+)
+from kvcalib.losses.exact_match import ExactMatchLoss
+from kvcalib.persistence.state_store import hash_calibration_set, load_state, save_state
+
+_METHODS: dict[str, type[RiskControlMethod]] = {"crc": ConformalRiskControl}
+
+
+class Calibrator:
+    """Calibrates a cache budget with a finite-sample accuracy-loss guarantee.
+
+    See `docs/understanding_the_guarantee.md` for what the resulting guarantee does
+    and does not mean.
+    """
+
+    def __init__(
+        self,
+        alpha: float,
+        backend: Backend,
+        method: str = "crc",
+        loss: Any = None,
+        monotonicity_tolerance: float = 1e-9,
+    ):
+        if method not in _METHODS:
+            raise ValueError(f"Unknown risk control method {method!r}; expected one of {list(_METHODS)}")
+        self.alpha = alpha
+        self.backend = backend
+        self.loss = loss or ExactMatchLoss()
+        self.method_name = method
+        self._method: RiskControlMethod = _METHODS[method]()
+        self._monotonicity_tolerance = monotonicity_tolerance
+        self._result: CalibrationResult | None = None
+
+    @property
+    def calibrated_budget(self) -> int:
+        self._require_fitted()
+        assert self._result is not None
+        return self._result.calibrated_budget
+
+    @property
+    def guarantee(self) -> str:
+        self._require_fitted()
+        assert self._result is not None
+        return self._result.guarantee
+
+    @property
+    def result(self) -> CalibrationResult:
+        self._require_fitted()
+        assert self._result is not None
+        return self._result
+
+    def _require_fitted(self) -> None:
+        if self._result is None:
+            raise RuntimeError("Calibrator has not been fit yet; call .fit() or .load() first")
+
+    def fit(
+        self,
+        calibration_set: list[CalibrationPrompt],
+        model: Any,
+        budget_grid: list[int],
+        tokenizer: Any = None,
+        max_new_tokens: int = 32,
+    ) -> CalibrationResult:
+        budget_grid = sorted(budget_grid)
+        n = len(calibration_set)
+        bound = getattr(self.loss, "bound", 1.0)
+        check_minimum_calibration_size(n, self.alpha, bound)
+
+        losses = self._measure_losses(calibration_set, model, tokenizer, budget_grid, max_new_tokens)
+
+        report = monotonicity_check(budget_grid, losses, tolerance=self._monotonicity_tolerance)
+        if not report.passed:
+            raise MonotonicityViolationError(
+                f"Empirical loss is not non-increasing in budget for backend="
+                f"{self.backend.name!r}, loss={self.loss.name!r}: mean-curve violations "
+                f"{report.mean_curve_violations}. This backend/loss/task combination "
+                f"cannot be trusted with CRC as-is; see docs/monotonicity_reports."
+            )
+
+        outcome = self._method.select(budget_grid, losses, self.alpha, bound=bound)
+
+        calibrated_at = datetime.now(timezone.utc)
+        guarantee = render_guarantee(
+            backend=self.backend.name,
+            loss_fn=self.loss.name,
+            alpha=self.alpha,
+            budget=outcome.selected_budget,
+            n_calibration=n,
+            calibrated_at=calibrated_at,
+            fell_back_to_max_budget=outcome.fell_back_to_max,
+        )
+        self._result = CalibrationResult(
+            backend=self.backend.name,
+            loss_fn=self.loss.name,
+            alpha=self.alpha,
+            calibrated_budget=outcome.selected_budget,
+            n_calibration=n,
+            guarantee=guarantee,
+            calibrated_at=calibrated_at,
+            risk_curve=[
+                RiskCurvePoint(budget=e.budget, empirical_loss=e.raw_risk, corrected_risk=e.corrected_risk)
+                for e in outcome.risk_curve
+            ],
+            fell_back_to_max_budget=outcome.fell_back_to_max,
+            calibration_set_hash=hash_calibration_set(calibration_set),
+        )
+        return self._result
+
+    def recalibrate(
+        self,
+        new_prompts: list[CalibrationPrompt],
+        model: Any,
+        budget_grid: list[int] | None = None,
+        tokenizer: Any = None,
+        max_new_tokens: int = 32,
+    ) -> CalibrationResult:
+        """Recompute `calibrated_budget` from a fresh prompt batch alone.
+
+        Deliberately just calls `.fit()` again on `new_prompts` with the same
+        `self.backend` -- there is no separate code path that touches backend
+        internals, so recalibration can never require anything beyond a fresh prompt
+        batch and the existing `Backend` interface.
+        """
+        if budget_grid is None:
+            self._require_fitted()
+            assert self._result is not None
+            budget_grid = [p.budget for p in self._result.risk_curve]
+        return self.fit(new_prompts, model, budget_grid, tokenizer=tokenizer, max_new_tokens=max_new_tokens)
+
+    def _measure_losses(
+        self,
+        calibration_set: list[CalibrationPrompt],
+        model: Any,
+        tokenizer: Any,
+        budget_grid: list[int],
+        max_new_tokens: int,
+    ) -> np.ndarray:
+        from kvcalib.runtime.generation import generate_with_budget
+
+        if tokenizer is None:
+            from transformers import AutoTokenizer
+
+            name_or_path = getattr(model, "name_or_path", None) or getattr(
+                getattr(model, "config", None), "name_or_path", None
+            )
+            if name_or_path is None:
+                raise ValueError("Could not infer a tokenizer from `model`; pass tokenizer=... explicitly")
+            tokenizer = AutoTokenizer.from_pretrained(name_or_path)
+
+        losses = np.zeros((len(calibration_set), len(budget_grid)), dtype=float)
+        for i, prompt in enumerate(calibration_set):
+            for k, budget in enumerate(budget_grid):
+                generated = generate_with_budget(
+                    model, tokenizer, self.backend, budget, prompt.prompt, max_new_tokens=max_new_tokens
+                )
+                losses[i, k] = self.loss(generated, prompt.reference_answer)
+        return losses
+
+    def save(self, path: str | Path) -> None:
+        self._require_fitted()
+        assert self._result is not None
+        save_state(self._result, path)
+
+    @classmethod
+    def load(
+        cls,
+        path: str | Path,
+        backend: Backend | None = None,
+        loss: Any = None,
+        method: str = "crc",
+    ) -> "Calibrator":
+        result = load_state(path)
+        if backend is None:
+            from kvcalib.backends import BACKEND_REGISTRY
+
+            if result.backend not in BACKEND_REGISTRY:
+                raise ValueError(
+                    f"No registered backend named {result.backend!r}; pass backend=... explicitly"
+                )
+            backend = BACKEND_REGISTRY[result.backend]()
+        if loss is None:
+            from kvcalib.losses import LOSS_REGISTRY
+
+            if result.loss_fn not in LOSS_REGISTRY:
+                raise ValueError(f"No registered loss named {result.loss_fn!r}; pass loss=... explicitly")
+            loss = LOSS_REGISTRY[result.loss_fn]()
+
+        calibrator = cls(alpha=result.alpha, backend=backend, method=method, loss=loss)
+        calibrator._result = result
+        return calibrator
+
+    def risk_controlled_cache(self):
+        """Return a drop-in `kvpress`-compatible press at the calibrated budget."""
+        from kvcalib.runtime.risk_controlled_cache import RiskControlledCache
+
+        self._require_fitted()
+        assert self._result is not None
+        return RiskControlledCache(backend=self.backend, budget=self._result.calibrated_budget)
