@@ -1,4 +1,142 @@
 # KVCalib
 
-Status: Phase 1 in progress. Full README (quickstart, guarantee semantics, and the
-real coverage-validation table) lands at the end of Phase 1.
+KVCalib turns "how aggressively can I evict my KV cache" into a decision backed by a
+**distribution-free statistical guarantee**, calibrated on your own workload, instead
+of a benchmark number computed on someone else's traffic.
+
+It is a thin calibration/monitoring layer on top of [`kvpress`](https://github.com/NVIDIA/kvpress)
+(NVIDIA's KV-cache eviction backends and benchmark harness) -- not a new eviction
+heuristic, not a fork of `kvpress`, and not a competitor to it. See
+[`docs/architecture.md`](docs/architecture.md) for the full design rationale and
+[`docs/understanding_the_guarantee.md`](docs/understanding_the_guarantee.md) for what
+the guarantee does and doesn't promise, including how it differs from H2O's own
+approximation-ratio guarantee.
+
+**Status**: Phase 1 (single backend -- H2O -- single loss -- exact-match). See the
+project roadmap in this repo's history for Phases 2-4 (multi-backend generalization,
+drift monitoring, group-conditional coverage, telemetry).
+
+## Install
+
+```bash
+pip install -e ".[kvpress]"   # from a checkout; PyPI release pending
+```
+
+**Known upstream issue on Python 3.13**: `kvpress` 0.5.4 (latest as of this writing)
+transitively depends on `google-fire`, which still imports the `pipes` stdlib module
+removed in Python 3.13 -- `import kvpress` fails with `ModuleNotFoundError: No module
+named 'pipes'` on 3.13, regardless of anything in this project. This is a `kvpress`/
+`fire` compatibility gap, not a KVCalib issue -- `kvcalib`'s own package imports lazily
+and does not hit it. Until it's fixed upstream, either use Python 3.10-3.12 for the
+`[kvpress]` extra, or work around it locally with a one-line shim:
+`echo 'from shlex import quote' > "$(python3 -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")/pipes.py"`.
+
+Calibration and deployment require `kvpress` + `transformers` + `torch` and an actual
+model -- there is no synthetic substitute for "run the model," since the whole point
+is measuring eviction's real effect. The core calibration math
+(`kvcalib.core`) has no such dependency and can be tested and used standalone (e.g.
+against precomputed loss curves).
+
+## Quickstart
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from kvcalib import CalibrationPrompt, Calibrator
+from kvcalib.backends import H2OBackend
+
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", attn_implementation="eager")
+
+calibration_set = [
+    CalibrationPrompt(prompt="...", reference_answer="..."),
+    # ...prompts representative of your own workload...
+]
+
+calibrator = Calibrator(alpha=0.1, backend=H2OBackend())
+calibrator.fit(calibration_set, model, budget_grid=[8, 16, 32, 64, 512], tokenizer=tokenizer)
+calibrator.save("calibration.json")
+print(calibrator.guarantee)
+
+# --- at deploy time ---
+calibrator = Calibrator.load("calibration.json")
+cache = calibrator.risk_controlled_cache()  # drop-in kvpress-compatible press
+
+from kvpress import KVPressTextGenerationPipeline
+pipe = KVPressTextGenerationPipeline(model=model, tokenizer=tokenizer)
+print(pipe("Context: ...", question="...", press=cache, max_new_tokens=10))
+```
+
+Running `examples/single_backend_quickstart.py` end to end (a tiny, 14-prompt
+calibration set of short factual questions) prints:
+
+```
+Expected exact_match accuracy loss from evicting to budget=8 tokens is <= 0.1,
+assuming calibration and live traffic are exchangeable. Calibrated on n=14 prompts
+on 2026-07-22 using the h2o backend. This guarantee holds only if calibration and
+live traffic are exchangeable [...]
+Generated: Madrid
+```
+
+See `examples/` for this quickstart, a cross-backend comparison, and a fast
+(no-GPU) walkthrough of the negative-control refusal path.
+
+## Coverage validation
+
+This is the project's actual evidence, not a benchmark score borrowed from someone
+else's traffic: real model + real `kvpress` H2O eviction, run on LongBench
+`multifieldqa_en`, then repeat-split many times from that one real, measured loss
+matrix (see `tests/coverage_validation/`, `pytest tests/coverage_validation -m gpu`).
+
+**Setup**: Qwen2.5-0.5B-Instruct, H2O backend, exact-match-with-containment loss,
+n=39 calibration prompts (all `multifieldqa_en` records whose full document fits
+under the 4000-token budget grid ceiling -- see
+[`docs/monotonicity_reports/h2o_exact_match.md`](docs/monotonicity_reports/h2o_exact_match.md)
+for why), 70/30 calibration/test split, 200 repeat-splits per alpha.
+
+| alpha target | result | mean realized loss (held-out) | n_calib | n_test |
+|---|---|---|---|---|
+| 0.01 | **refused** -- `InsufficientCalibrationDataError` (n_calib=27 < required 100) | -- | 27 | 12 |
+| 0.05 | falls back to largest budget (4096) | 0.556 | 27 | 12 |
+| 0.10 | falls back to largest budget (4096) | 0.556 | 27 | 12 |
+| 0.20 | falls back to largest budget (4096) | 0.556 | 27 | 12 |
+| 0.60 | calibrates a non-trivial budget | 0.556 | 27 | 12 |
+| 0.80 | calibrates a smaller, more compressed budget | 0.722 | 27 | 12 |
+
+These are the real, reported numbers -- not illustrative ones. Two things worth being
+upfront about, since both are legitimate outcomes this tool is specifically designed
+to surface rather than hide:
+
+- **alpha=0.01 is refused, not silently miscalibrated.** With only 27 calibration
+  prompts in a 70/30 split of this 39-prompt sample, the derived minimum-n floor for
+  alpha=0.01 is 100 (`kvcalib.core.validation.minimum_calibration_size`); the guard
+  fires and the tool says so, rather than returning a technically-computed but
+  meaningless budget.
+- **alpha=0.05/0.10/0.20 all fall back to the largest budget in the grid, with an
+  identical realized loss.** Qwen2.5-0.5B-Instruct's own baseline exact-match
+  accuracy on this task -- even with *no* eviction at all -- has a loss around 0.56
+  (see the monotonicity report). None of these three targets is achievable by any
+  budget for this model on this task, and KVCalib correctly refuses to pretend
+  otherwise: it returns the least-aggressive budget in the grid and says so in the
+  guarantee text, rather than quietly certifying a number the model can't back up.
+  alpha=0.60 and 0.80 are included specifically to also show what happens once the
+  target is above that floor: real, non-trivial budget selection, with realized loss
+  tracking the target as it relaxes.
+
+A more capable pilot model would very likely clear the smaller alpha targets too;
+this table reports what a real 0.5B model on real hardware in this session actually
+does, which is the entire point of calibrating on your own workload rather than
+trusting someone else's benchmark number.
+
+## Negative controls
+
+Both are mandatory (Sec. 7.2 of the project brief), run on real model output, and
+detailed in [`docs/negative_controls.md`](docs/negative_controls.md):
+
+| control | result |
+|---|---|
+| Broken monotonicity (real per-prompt losses, budget assignment shuffled per prompt) | `MonotonicityViolationError` raised; calibration refused |
+| Broken exchangeability (calibrated on `multifieldqa_en`, tested on `hotpotqa`) | Realized loss 0.817 vs. target alpha=0.10 -- guarantee measurably broken, as expected |
+
+## License
+
+Apache 2.0.

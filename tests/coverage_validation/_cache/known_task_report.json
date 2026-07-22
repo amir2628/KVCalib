@@ -1,0 +1,61 @@
+{
+  "task": "multifieldqa_en",
+  "rows": [
+    {
+      "alpha": 0.01,
+      "status": "insufficient_data",
+      "n_min": 100,
+      "n_calib": 27
+    },
+    {
+      "alpha": 0.05,
+      "status": "ok",
+      "mean_empirical_loss": 0.5558333333333334,
+      "std_empirical_loss": 0.12503055182190026,
+      "n_splits": 200,
+      "n_calib": 27,
+      "n_test": 12,
+      "pass": false
+    },
+    {
+      "alpha": 0.1,
+      "status": "ok",
+      "mean_empirical_loss": 0.5558333333333334,
+      "std_empirical_loss": 0.12503055182190026,
+      "n_splits": 200,
+      "n_calib": 27,
+      "n_test": 12,
+      "pass": false
+    },
+    {
+      "alpha": 0.2,
+      "status": "ok",
+      "mean_empirical_loss": 0.5558333333333334,
+      "std_empirical_loss": 0.12503055182190026,
+      "n_splits": 200,
+      "n_calib": 27,
+      "n_test": 12,
+      "pass": false
+    },
+    {
+      "alpha": 0.6,
+      "status": "ok",
+      "mean_empirical_loss": 0.5558333333333334,
+      "std_empirical_loss": 0.12503055182190026,
+      "n_splits": 200,
+      "n_calib": 27,
+      "n_test": 12,
+      "pass": true
+    },
+    {
+      "alpha": 0.8,
+      "status": "ok",
+      "mean_empirical_loss": 0.7220833333333334,
+      "std_empirical_loss": 0.17858967168717602,
+      "n_splits": 200,
+      "n_calib": 27,
+      "n_test": 12,
+      "pass": true
+    }
+  ]
+}
