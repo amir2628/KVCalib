@@ -26,11 +26,16 @@ def generate_with_budget(
     shift the true context length by a handful of special tokens -- an acceptable
     approximation for selecting a compression ratio, since budgets are compared on a
     coarse grid, not to single-token precision.
+
+    `context` must be passed positionally into the pipeline call, not as a
+    `context=...` keyword: `transformers.Pipeline.__call__` binds its own required
+    `inputs` positional parameter to this pipeline's `preprocess(context, ...)`, and a
+    `context=` keyword does not satisfy that binding.
     """
     from kvpress import KVPressTextGenerationPipeline
 
     context_length = len(tokenizer.encode(prompt, add_special_tokens=False))
     press = backend.apply(model, budget, context_length)
     pipe = KVPressTextGenerationPipeline(model=model, tokenizer=tokenizer)
-    result = pipe(context=prompt, question="", press=press, max_new_tokens=max_new_tokens)
+    result = pipe(prompt, question="", press=press, max_new_tokens=max_new_tokens)
     return result["answer"]
