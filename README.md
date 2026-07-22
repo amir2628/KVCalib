@@ -19,7 +19,14 @@ drift monitoring, group-conditional coverage, telemetry).
 ## Install
 
 ```bash
-pip install -e ".[kvpress]"   # from a checkout; PyPI release pending
+pip install "kvcalib[kvpress]"
+```
+
+Not yet published to PyPI -- until the first release goes out, install from a
+checkout instead:
+
+```bash
+pip install -e ".[kvpress]"   # from a checkout, until the PyPI release is published
 ```
 
 **Known upstream issue on Python 3.13**: `kvpress` 0.5.4 (latest as of this writing)
