@@ -6,6 +6,19 @@ attention scoring within each layer's allocation. `kvpress` ships this as
 `PyramidKVPress` (a subclass of `SnapKVPress`); this module does not reimplement or
 modify the scoring or layer-budget logic, it only translates a token budget into the
 `compression_ratio` that press expects, following the same pattern as `H2OBackend`.
+
+Known limitation, not fixable in this module: PyramidKV's per-layer budgets give each
+transformer layer a genuinely different KV-cache length. `transformers`' non-flash
+attention paths (`eager`, `sdpa`, `flex_attention`) build one causal mask, sized for
+one assumed cache length, and reuse it unchanged across every layer -- generation
+crashes whenever a prompt/budget combination produces non-uniform per-layer lengths
+(this is common, not an edge case). Only `flash_attention_2`/`flash_attention_3` are
+exempt, and both are hard-gated to CUDA/HIP/Cambricon-MLU hardware in `transformers`,
+unavailable on Apple Silicon regardless of which attention kernel package is
+installed. See `docs/monotonicity_reports/pyramidkv_exact_match.md` for the full
+investigation (including why PyTorch 2.13's MPS FlexAttention and the `mps-flash-attn`
+package were both ruled out, not just assumed incompatible). This backend is excluded
+from Phase 2's coverage validation and cross-backend comparison as a result.
 """
 
 from __future__ import annotations
