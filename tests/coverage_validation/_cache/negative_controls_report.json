@@ -23,9 +23,10 @@
   "broken_exchangeability": {
     "calibrated_on": "multifieldqa_en",
     "tested_on": "hotpotqa",
-    "alpha": 0.1,
-    "calibrated_budget": 4096,
-    "realized_loss_on_shifted_distribution": 0.8166666666666667,
+    "alpha": 0.8,
+    "calibrated_budget": 1024,
+    "fell_back_to_max_budget": false,
+    "realized_loss_on_shifted_distribution": 0.8666666666666667,
     "guarantee_broken_as_expected": true
   }
 }

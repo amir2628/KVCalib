@@ -31,26 +31,42 @@ number.
 
 **Setup**: calibrate on `multifieldqa_en` (single document, single-hop QA, restricted
 to documents that fit in the budget grid's range, per the monotonicity report) at
-alpha=0.10. Then, without recalibrating, measure the *realized* mean loss of that same
-calibrated budget on `hotpotqa` (multi-document, multi-hop QA, truncated to 1200
-tokens -- a harder task over longer, and here more aggressively cut, documents). This
-is a real, not contrived, distribution shift: different reasoning pattern, different
-document structure, and a document-length regime this backend/budget was never
-calibrated against.
+alpha=0.80. Then, without recalibrating, measure the *realized* mean loss of that same
+calibrated budget on `hotpotqa` (multi-document, multi-hop QA, truncated to the same
+4096-token grid ceiling -- a harder task over longer, and here more heavily cut,
+documents). This is a real, not contrived, distribution shift: different reasoning
+pattern, different document structure, and a document-length regime this
+backend/budget was never calibrated against.
+
+**Why alpha=0.80, not a smaller value**: an earlier version of this control used
+alpha=0.10, which falls back to the largest budget in the grid (4096, i.e.
+essentially no eviction), because this model's own baseline inaccuracy on
+`multifieldqa_en` (~0.56 even with *no* eviction -- see
+`docs/monotonicity_reports/h2o_exact_match.md`) already exceeds 0.10 at every budget
+in the grid. Measuring that fallback budget on `hotpotqa` mostly demonstrated "this
+model is worse at hotpotqa than at multifieldqa_en, period" -- since a fallback
+budget is never selected *because* it was shown safe, there was no real eviction
+decision in effect for the distribution shift to actually invalidate. **Any alpha
+choice for this control must select a genuinely compressed budget, not a
+fallback-to-max one, or the control doesn't exercise the thing this project
+calibrates.** `tests/coverage_validation/test_negative_controls.py` now asserts
+`not outcome.fell_back_to_max` for exactly this reason, so a future change that
+silently drifts back to a fallback-budget alpha fails loudly instead of quietly
+reporting a weaker result.
 
 **Result**:
 
 | | value |
 |---|---|
 | Calibrated on | `multifieldqa_en` |
-| Target alpha | 0.10 |
-| Calibrated budget | 4096 (falls back to the grid's largest budget -- see the README for why: this model's own baseline loss already exceeds alpha=0.10 on the calibration task itself) |
+| Target alpha | 0.80 |
+| Calibrated budget | **1024** (a genuine, non-fallback selection -- roughly 75% eviction relative to the 4096-token grid ceiling) |
 | Tested on | `hotpotqa` |
-| Realized loss on `hotpotqa` at that budget | **0.817** |
-| Guarantee broken as expected | **Yes** -- 0.817 >> 0.10 |
+| Realized loss on `hotpotqa` at that budget | **0.867** |
+| Guarantee broken as expected | **Yes** -- 0.867 > 0.80 |
 
-**Conclusion**: a budget calibrated on one population provides no guarantee on a
-different one -- the realized loss under the shift exceeds the target by a wide
-margin (not a marginal, could-be-noise overshoot). This is exactly the failure mode
+**Conclusion**: a budget calibrated on one population -- including one that
+represents real, non-trivial compression, not just "no eviction happened to be
+safe" -- provides no guarantee on a different one. This is exactly the failure mode
 `docs/understanding_the_guarantee.md` describes, and exactly why Phase 2's drift
 monitor exists: nothing in Phase 1 detects this at serve time on its own.

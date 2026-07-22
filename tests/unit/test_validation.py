@@ -17,6 +17,17 @@ def test_minimum_n_formula():
     assert minimum_calibration_size(alpha=0.1, bound=1.0) == 10
 
 
+def test_minimum_n_is_conservative_not_exactly_tight_for_non_exact_divisors():
+    # The exact minimal n satisfying B/(n+1) < alpha is 6 here (n=6 -> 1/7 = 0.1429 <
+    # 0.15; n=5 -> 1/6 = 0.1667, not < 0.15). ceil(1/0.15) returns 7: one more than
+    # strictly necessary, by design -- see minimum_calibration_size's docstring.
+    n_min = minimum_calibration_size(alpha=0.15, bound=1.0)
+    assert n_min == 7
+    exact_tight_n = 6
+    assert 1.0 / (exact_tight_n + 1) < 0.15  # confirms 6 would already have sufficed
+    assert n_min == exact_tight_n + 1  # confirms the guard is one-more-than-tight, safely
+
+
 def test_minimum_n_guard_raises_below_boundary():
     n_min = minimum_calibration_size(alpha=0.05)
     with pytest.raises(InsufficientCalibrationDataError):

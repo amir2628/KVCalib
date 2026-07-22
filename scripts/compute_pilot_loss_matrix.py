@@ -16,6 +16,15 @@ sometimes remove the answer-bearing sentence itself, which showed up empirically
 near-ceiling loss at every budget, including "no eviction". `hotpotqa` is used only
 as a deliberately shifted, harder distribution for the negative control, where
 truncation-induced information loss is part of the intended shift, not a confound.
+
+`hotpotqa`'s max_doc_tokens=4096 matches BUDGET_GRID's ceiling (not 1200, used in an
+earlier version of this script) specifically so that a *compressed* budget selected
+on multifieldqa_en (e.g. 1024 out of a much larger available document) represents
+real eviction on hotpotqa too. At 1200, budget=1024 would only be evicting ~15% of an
+already-truncated hotpotqa document -- barely eviction at all -- which would silently
+undermine the one negative control that's supposed to demonstrate a specific
+*compressed* budget failing elsewhere, not just "this model is worse at hotpotqa,
+full stop."
 """
 
 from __future__ import annotations
@@ -36,7 +45,7 @@ BUDGET_GRID = [32, 64, 128, 256, 512, 1024, 4096]
 
 TASKS = [
     dict(task_name="multifieldqa_en", n=39, max_doc_tokens=4000, require_full_context=True),
-    dict(task_name="hotpotqa", n=60, max_doc_tokens=1200, require_full_context=False),
+    dict(task_name="hotpotqa", n=60, max_doc_tokens=4096, require_full_context=False),
 ]
 
 
