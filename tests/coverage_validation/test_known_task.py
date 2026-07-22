@@ -35,7 +35,14 @@ MAX_DOC_TOKENS = 4000
 N_PROMPTS = 39  # all multifieldqa_en records whose full document fits under MAX_DOC_TOKENS
 CALIB_FRACTION = 0.7
 N_SPLITS = 200
-ALPHAS = [0.01, 0.05, 0.10, 0.20]
+# Qwen2.5-0.5B-Instruct's own baseline accuracy on this task (loss ~0.56 even with no
+# eviction, see docs/monotonicity_reports/h2o_exact_match.md) is well above the
+# conventional small-alpha targets suggested in the project brief (0.01/0.05/0.10) --
+# those are kept here because falling back to lambda_max on all of them is itself an
+# honestly-reported, correct outcome (see the "insufficient_data"/"pass": false rows),
+# but 0.60/0.80 are added so the table also demonstrates genuine, non-trivial budget
+# selection and tracking, which no alpha below this model's floor could ever show.
+ALPHAS = [0.01, 0.05, 0.10, 0.20, 0.60, 0.80]
 
 REPORT_PATH = Path(__file__).parent / "_cache" / "known_task_report.json"
 

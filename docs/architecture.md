@@ -84,6 +84,13 @@ an explicit tokenizer and, if omitted, attempts
 `AutoTokenizer.from_pretrained(model.name_or_path)` as a convenience -- a minor,
 flagged extension of the brief's simplified snippet, not a contract change.
 
+## Why there's no `scipy` dependency
+
+CRC's threshold selection (Sec. 4.3) is a mean plus a fixed correction term, not an
+order statistic -- unlike RCPS-style quantile corrections, nothing here needs
+`scipy`'s quantile/interpolation machinery. `numpy` alone is enough for
+`core/risk_control.py`.
+
 ## Backend/loss registries
 
 `backends.BACKEND_REGISTRY` and `losses.LOSS_REGISTRY` map the string names persisted

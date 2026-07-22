@@ -1,0 +1,31 @@
+{
+  "broken_monotonicity": {
+    "mean_curve_violations": [
+      [
+        64,
+        128,
+        0.05128205128205121
+      ],
+      [
+        128,
+        256,
+        0.1282051282051282
+      ],
+      [
+        512,
+        1024,
+        0.07692307692307698
+      ]
+    ],
+    "per_prompt_violation_rate": 0.0811965811965812,
+    "refused": true
+  },
+  "broken_exchangeability": {
+    "calibrated_on": "multifieldqa_en",
+    "tested_on": "hotpotqa",
+    "alpha": 0.1,
+    "calibrated_budget": 4096,
+    "realized_loss_on_shifted_distribution": 0.8166666666666667,
+    "guarantee_broken_as_expected": true
+  }
+}
