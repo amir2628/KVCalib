@@ -96,11 +96,11 @@ for why), 70/30 calibration/test split, 200 repeat-splits per alpha.
 | alpha target | result | mean realized loss (held-out) | n_calib | n_test |
 |---|---|---|---|---|
 | 0.01 | **refused** -- `InsufficientCalibrationDataError` (n_calib=27 < required 100) | -- | 27 | 12 |
-| 0.05 | falls back to largest budget (4096) | 0.556 | 27 | 12 |
-| 0.10 | falls back to largest budget (4096) | 0.556 | 27 | 12 |
-| 0.20 | falls back to largest budget (4096) | 0.556 | 27 | 12 |
-| 0.60 | calibrates a non-trivial budget | 0.556 | 27 | 12 |
-| 0.80 | calibrates a smaller, more compressed budget | 0.722 | 27 | 12 |
+| 0.05 | falls back to largest budget (4096) in all 200 splits | 0.556 | 27 | 12 |
+| 0.10 | falls back to largest budget (4096) in all 200 splits | 0.556 | 27 | 12 |
+| 0.20 | falls back to largest budget (4096) in all 200 splits | 0.556 | 27 | 12 |
+| 0.60 | falls back to largest budget (4096) in all 200 splits | 0.556 | 27 | 12 |
+| 0.80 | genuine, non-trivial budget selection -- 512, 1024, or 4096 depending on the split | 0.722 | 27 | 12 |
 
 These are the real, reported numbers -- not illustrative ones. Two things worth being
 upfront about, since both are legitimate outcomes this tool is specifically designed
@@ -111,16 +111,21 @@ to surface rather than hide:
   alpha=0.01 is 100 (`kvcalib.core.validation.minimum_calibration_size`); the guard
   fires and the tool says so, rather than returning a technically-computed but
   meaningless budget.
-- **alpha=0.05/0.10/0.20 all fall back to the largest budget in the grid, with an
-  identical realized loss.** Qwen2.5-0.5B-Instruct's own baseline exact-match
-  accuracy on this task -- even with *no* eviction at all -- has a loss around 0.56
-  (see the monotonicity report). None of these three targets is achievable by any
-  budget for this model on this task, and KVCalib correctly refuses to pretend
-  otherwise: it returns the least-aggressive budget in the grid and says so in the
-  guarantee text, rather than quietly certifying a number the model can't back up.
-  alpha=0.60 and 0.80 are included specifically to also show what happens once the
-  target is above that floor: real, non-trivial budget selection, with realized loss
-  tracking the target as it relaxes.
+- **alpha=0.05/0.10/0.20/0.60 all fall back to the largest budget in the grid, with
+  an identical realized loss, in every one of the 200 repeat-splits.** Qwen2.5-0.5B-
+  Instruct's own baseline exact-match accuracy on this task -- even with *no*
+  eviction at all -- has a loss around 0.56 (see the monotonicity report). None of
+  these four targets is achievable by any budget for this model on this task, and
+  KVCalib correctly refuses to pretend otherwise: it returns the least-aggressive
+  budget in the grid and says so in the guarantee text, rather than quietly
+  certifying a number the model can't back up. (An earlier draft of this table
+  described alpha=0.60 as "calibrating a non-trivial budget" -- checking directly
+  which budget got selected across all 200 splits showed that was wrong: it selects
+  4096 every time, identically to 0.05/0.10/0.20. Left here as a correction rather
+  than silently fixed, since it's exactly the kind of claim this table exists to get
+  right.) alpha=0.80 is included specifically to also show what happens once the
+  target is above that floor: real, non-trivial budget selection (512, 1024, or 4096
+  depending on the split), with realized loss tracking the target as it relaxes.
 
 A more capable pilot model would very likely clear the smaller alpha targets too;
 this table reports what a real 0.5B model on real hardware in this session actually
@@ -135,7 +140,13 @@ detailed in [`docs/negative_controls.md`](docs/negative_controls.md):
 | control | result |
 |---|---|
 | Broken monotonicity (real per-prompt losses, budget assignment shuffled per prompt) | `MonotonicityViolationError` raised; calibration refused |
-| Broken exchangeability (calibrated on `multifieldqa_en`, tested on `hotpotqa`) | Realized loss 0.817 vs. target alpha=0.10 -- guarantee measurably broken, as expected |
+| Broken exchangeability (calibrated on `multifieldqa_en` at alpha=0.80, tested on `hotpotqa`) | Calibrated budget **1024** (a genuine ~75% eviction, not a fallback); realized loss **0.867** on `hotpotqa` vs. target alpha=0.80 -- guarantee measurably broken, as expected |
+
+The exchangeability control specifically calibrates at an alpha that selects a
+genuinely compressed budget (see `docs/negative_controls.md` for why alpha=0.10,
+used in an earlier draft, was a weaker version of this control: it fell back to the
+largest budget in the grid, so there was no real eviction decision in effect for the
+distribution shift to actually invalidate).
 
 ## License
 

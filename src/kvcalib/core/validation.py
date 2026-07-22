@@ -89,19 +89,27 @@ def monotonicity_check(
 
 
 def minimum_calibration_size(alpha: float, bound: float = 1.0) -> int:
-    """Smallest n for which CRC's correction term cannot, by itself, force
-    lambda_hat = lambda_max regardless of the data.
+    """A safe (not always exactly tight) floor on n below which CRC's correction
+    term can, by itself, force lambda_hat = lambda_max regardless of the data.
 
     CRC's corrected risk is (n / (n+1)) * R_hat(budget) + B / (n+1). Since R_hat >= 0,
     the corrected risk is always >= B / (n+1); if B / (n+1) >= alpha, no budget can
     ever satisfy the constraint no matter how well the backend performs, so the
     "smallest budget satisfying the constraint" search is empty for every calibration
     set drawn from this backend/loss/task combination and lambda_hat always collapses
-    to lambda_max, independent of the measured data. Requiring B / (n+1) < alpha, i.e.
-    n >= ceil(B / alpha), is the minimal n at which the data can, in principle, move
-    the answer at all. This is a necessary condition for a non-degenerate calibration,
-    not a sufficient one for a *tight* one -- larger n still gives a smaller effective
-    budget for the same true risk. `n_min` should be treated as a floor, not a target.
+    to lambda_max, independent of the measured data. Requiring B / (n+1) < alpha
+    strictly gives n > B/alpha - 1, whose smallest integer solution is exactly n =
+    floor(B/alpha) when B/alpha isn't an integer, and n = B/alpha when it is.
+    `ceil(B/alpha)` (what this function returns) matches the second case but is one
+    larger than necessary in the first -- e.g. alpha=0.15 has an exact minimal n of
+    6, while `ceil(1/0.15)` returns 7. This function deliberately returns the
+    slightly conservative `ceil` value rather than the exact one: computing the
+    exact value from a floating-point ratio is fragile in the other direction (e.g.
+    `1/0.1` evaluates to a hair under 10 in IEEE 754, so a naive `floor` there would
+    under-count), and a guard erring toward "ask for a bit more data than strictly
+    required" is the safe direction to be wrong in, whereas erring the other way
+    would not be. `n_min` should be treated as a floor, not a target -- larger n
+    still gives a smaller effective budget for the same true risk.
     """
     return math.ceil(bound / alpha)
 

@@ -22,7 +22,18 @@ from .test_known_task import BUDGET_GRID, MAX_DOC_TOKENS, MODEL_ID, N_PROMPTS, m
 pytestmark = pytest.mark.gpu
 
 N_HOTPOTQA = 60
-HOTPOTQA_MAX_DOC_TOKENS = 1200  # deliberately truncated -- part of the intended shift, not a confound
+# Truncated to the budget grid's own ceiling (not 1200, used in an earlier version of
+# this test) so that a *compressed* budget selected on multifieldqa_en (e.g. 1024 out
+# of a much larger available document) represents real eviction on hotpotqa too. At
+# 1200, budget=1024 would only evict ~15% of an already-truncated hotpotqa document --
+# barely eviction at all -- which is deliberate truncation as part of the shift, not a
+# confound, but it also meant the control below could pick an alpha whose calibrated
+# budget was 4096 (no eviction) and still "pass": the realized loss gap it measured
+# was really "this model is worse at hotpotqa, period," not "a specific compression
+# level that was safe on one workload became unsafe on another." Both this larger
+# max_doc_tokens and the ALPHA choice below (which must select a genuinely compressed
+# budget, not the fallback-to-max one) exist to keep this control honest.
+HOTPOTQA_MAX_DOC_TOKENS = 4096
 REPORT_PATH = Path(__file__).parent / "_cache" / "negative_controls_report.json"
 
 
@@ -109,8 +120,26 @@ def test_broken_exchangeability_exceeds_target_risk(model_and_tokenizer):
         require_full_context=False,
     )
 
-    alpha = 0.10
+    # alpha=0.10 (used in an earlier version of this test) falls back to the largest
+    # grid budget (4096, i.e. essentially no eviction) on multifieldqa_en, because
+    # this model's own baseline inaccuracy there (~0.56 even with no eviction --
+    # see docs/monotonicity_reports/h2o_exact_match.md) already exceeds 0.10 at every
+    # budget. Testing that fallback budget on hotpotqa would mostly demonstrate "this
+    # model is worse at hotpotqa than at multifieldqa_en, period," not "a specific
+    # compression level that was safe on one workload becomes unsafe on another" --
+    # since a fallback budget was never actually chosen *because* it was safe, there's
+    # no real eviction decision in effect for the shift to invalidate. alpha=0.80
+    # selects budget=1024, a genuine ~75% eviction relative to the 4096-token grid
+    # ceiling, so the assertion below on `fell_back_to_max` guards against silently
+    # regressing to a fallback-budget alpha in the future.
+    alpha = 0.80
     outcome = ConformalRiskControl().select(BUDGET_GRID, source_losses, alpha)
+    assert not outcome.fell_back_to_max, (
+        f"alpha={alpha} must select a genuinely compressed budget (not a fallback to "
+        f"the grid's largest budget) for this control to test anything meaningful -- "
+        f"see the comment above this line"
+    )
+    assert outcome.selected_budget < max(BUDGET_GRID)
     realized_on_shift = float(shifted_losses[:, outcome.selected_index].mean())
 
     REPORT_PATH.parent.mkdir(exist_ok=True)
@@ -120,14 +149,15 @@ def test_broken_exchangeability_exceeds_target_risk(model_and_tokenizer):
         "tested_on": "hotpotqa",
         "alpha": alpha,
         "calibrated_budget": outcome.selected_budget,
+        "fell_back_to_max_budget": outcome.fell_back_to_max,
         "realized_loss_on_shifted_distribution": realized_on_shift,
         "guarantee_broken_as_expected": realized_on_shift > alpha,
     }
     REPORT_PATH.write_text(json.dumps(existing, indent=2))
 
     assert realized_on_shift > alpha, (
-        "expected the calibrated budget to measurably exceed alpha on a distribution "
-        "it was never calibrated on -- if this doesn't hold, either the two tasks "
-        "aren't different enough or the model isn't sensitive enough to eviction "
-        "on either to make this a meaningful negative control"
+        "expected the calibrated (compressed) budget to measurably exceed alpha on a "
+        "distribution it was never calibrated on -- if this doesn't hold, either the "
+        "two tasks aren't different enough or the model isn't sensitive enough to "
+        "eviction on either to make this a meaningful negative control"
     )

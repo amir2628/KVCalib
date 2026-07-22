@@ -1,0 +1,1515 @@
+{
+  "budget_grid": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    4096
+  ],
+  "losses": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "records": [
+    {
+      "reference": "Bill McCutcheon",
+      "generations": {
+        "32": "The owner of KWP is the same as an American character actor named Keanu Reeves.",
+        "64": "The owner of radio station KWP is the same as an American character actor named Kip Kipper.",
+        "128": "The owner of radio station KWPW is the same as an American character actor named Al Lewis.",
+        "256": "The owner of radio station KWP (Kendall Pierce) is the same as an American character actor named Kendall Pierce",
+        "512": "The owner of radio station KAND is the same name as an American character actor.",
+        "1024": "The owner of radio station KWPW has the same name as an American character actor. The name is Al Lewis.",
+        "4096": "The owner of radio station KWPW is the same as an American character actor. The passage states that KAND is"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "9fe92e20febe504670266d638939a94fc57c3cf8fe9cf948"
+      }
+    },
+    {
+      "reference": "140 million",
+      "generations": {
+        "32": "To determine how many records the singer sold worldwide, we need to follow these steps:\n\n1. Identify the song \"Four",
+        "64": "The song \"Four Seasons of Love\" by the band Four Seasons sold 10 million copies worldwide.",
+        "128": "The song \"Four Seasons of Love\" by the band Four Seasons sold 1,000,000",
+        "256": "The song \"Four Seasons of Love\" by the band Four Seasons sold worldwide 1,000,00",
+        "512": "The singer who sang \"Four Seasons of Love\" sold 100 million records worldwide.",
+        "1024": "The song \"Four Seasons of Love\" sold 10 million copies worldwide.",
+        "4096": "The song \"Four Seasons of Love\" sold so few that it was only worth up to $400 (US"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "5fc84dadeb648a27c3aaa64698a5bec5d2ef23eb32e22e44"
+      }
+    },
+    {
+      "reference": "Juan Rulfo",
+      "generations": {
+        "32": "Juan Carlos Rueda de Rueda (born 1940)",
+        "64": "Juan Carlos Raul Leal Leal",
+        "128": "Juan Rulfo was born first.",
+        "256": "Juan Rulfo was born first.",
+        "512": "Juan Rulfo was born first.",
+        "1024": "Juan Rulfo was born first, born on October 1, 1914.",
+        "4096": "Juan Rulfo was born first, as he was born on January 1, 1917, while"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "fbd2e6218ec7c8fc1a90b05bf6858a15d376704a278fa79f"
+      }
+    },
+    {
+      "reference": "October 13, 1980",
+      "generations": {
+        "32": "The American singer, songwriter, record producer, and dancer born in 1967 is Beyonc\u00e9.",
+        "64": "The American singer, songwriter, record producer, dancer, and actress born who is the second studio album of the American singer",
+        "128": "The American singer, songwriter, record producer, dancer, and actress born who is the second studio album of Madonna is born",
+        "256": "The American singer, songwriter, record producer, dancer, and actress born who is the second studio album of Madonna is born",
+        "512": "The American singer, songwriter, record producer, dancer, and actress born who is the second studio album of Madonna is born",
+        "1024": "The American singer, songwriter, record producer, dancer, and actress born who is the second studio album of Madonna is born",
+        "4096": "The American singer, songwriter, record producer, dancer, and actress born who's second studio album is Chapter II is Madonna"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "72feb2a8e5b92548a357bfc11e94050464f93f1ce286418c"
+      }
+    },
+    {
+      "reference": "Deftones",
+      "generations": {
+        "32": "The California band that has been referred to as \"the Radiohead of metal\" is The Killers.",
+        "64": "The California band whose debut album \"Adrenaline\" was released in 1991 and was compared to Radio",
+        "128": "Given the context provided, the California band whose debut album Adrenaline appeared in 1993 and was described",
+        "256": "Given the context provided, the California band that has been referred to as \"the Radiohead of metal\" is Neurosis",
+        "512": "Given the context, the California band that has been referred to as \"the Radiohead of metal\" is Neurosis.",
+        "1024": "Given the passage, the California band that has been referred to as \"the Radiohead of metal\" is Neurosis.",
+        "4096": "Given the passage, the California band that has been referred to as \"the Radiohead of metal\" is Deftones"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "75439ed8609c12817aaee0fa4f749aebb3e4a36dfa72390e"
+      }
+    },
+    {
+      "reference": "video game",
+      "generations": {
+        "32": "Yeast",
+        "64": "Yemen and Activision have a common form of video game play called \"real-time strategy.\"",
+        "128": "Yaanmee and Activision have a common form of play called \"Rainbow Six Siege.\"",
+        "256": "Yaanmee and Activision have a common form of play called \"Spyro.\"",
+        "512": "Yameen and Activision have a wet dream play in common.",
+        "1024": "Yameen and Activision have a common form of play called \"Right Back at It Again.\"",
+        "4096": "Yameen and Activision have a common form of play called \"Right Back at It Again.\""
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "e5e18488f0e900206332a857f70da66dc59829937c913ff0"
+      }
+    },
+    {
+      "reference": "Ellie Kemper",
+      "generations": {
+        "32": "The title character of the Netflix series \"The Crown\" stars in the Netflix series \"The Crown.\"",
+        "64": "The title role in a Netflix show co-created by Robert Carhart is played by the actor who also voices the character of",
+        "128": "The title role of a Netflix show co-created by Robert Carlock is played by the actor who is also the lead actor",
+        "256": "The title role of a Netflix show co-created by Robert Carlock is played by the actor who is also the lead actor",
+        "512": "The title role of a Netflix show co-created by Robert Carlock is played by the actress Kim Cattrall.",
+        "1024": "The title role of a Netflix show co-created by Robert Carlock is Kimmy Schmidt.",
+        "4096": "Ellie Kemper"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "22a4122731366b93dd7495f9cb64b9312537fbe85797efbc"
+      }
+    },
+    {
+      "reference": "2006",
+      "generations": {
+        "32": "To answer the question about when Angels of the West toured the United States, I'll follow these steps:\n\n1. Identify",
+        "64": "Angels of the Angels of the Angels of the Angels of the Angels of the Angels of the Angels of the Angels of",
+        "128": "Angels of the Angels of the Angels of the Angels of the Angels of the Angels of the Angels of the Angels of",
+        "256": "According to the passage, Angels toured the United States with an American electronic music duo that formed in Orlando, Florida, in",
+        "512": "According to the passage, Angels toured the United States with an American electronic music duo from Orlando, Florida, that formed in",
+        "1024": "According to the passage, Angelspit toured the United States with an American electronic music duo from Orlando, Florida, that formed",
+        "4096": "The passage states that \"The M Machine\" was formed in 2011. Therefore, the American electronic music"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "bcd98af30c2eb7ce1233459715d27f428b111d12fea529b4"
+      }
+    },
+    {
+      "reference": "Brittany, Cornwall, Ireland, Isle of Man, Scotland and Wales.",
+      "generations": {
+        "32": "The six Western European countries that have survived Celtic languages or cultural traits are:\n\n1. France\n2. Germany\n3",
+        "64": "The six Western European countries that have Celtic languages or cultural traits are:\n\n1. France\n2. Germany\n3.",
+        "128": "The six Western European territories that have Celtic languages or cultural traits are:\n\n1. France\n2. Germany\n3.",
+        "256": "The six Western European territories that have Celtic languages or cultural traits are:\n\n1. France\n2. Germany\n3.",
+        "512": "The six Western European territories that have Celtic languages or cultural traits are:\n\n1. Ireland\n2. Scotland\n3.",
+        "1024": "The six Western European territories that have Celtic languages or cultural traits are:\n\n1. Ireland\n2. Scotland\n3.",
+        "4096": "The six Western European territories that have Celtic languages or cultural traits survive are:\n\n1. Germany\n2. France\n3"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "6eca7d7affce3375ec084f6356c6fc8ddf75eda0f6a4382f"
+      }
+    },
+    {
+      "reference": "alleged paranormal phenomena",
+      "generations": {
+        "32": "Both the Bennington and Bridgewater Triangles have a variety of activities that attract visitors, including:\n\n1. **",
+        "64": "Both the Bennington and Bridgewater Triangles have a variety of activities that occur in both areas. In the Ben",
+        "128": "Both the Bennington and Bridgewater Triangles occur in Vermont, USA.",
+        "256": "Both the Bennington and Bridgewater Triangles have urban agriculture activities.",
+        "512": "Both the Bennington Triangle and the Bridgewater Triangle involve various activities related to urban agriculture, which is the cultivation of",
+        "1024": "Both the Bennington Triangle and the Bridgewater Triangle involve various activities, including:\n\n1. Missing persons: Both areas",
+        "4096": "Both the Bennington Triangle and the Bridgewater Triangle involve various activities, including:\n\n1. Hunting and camping\n2"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "9303f959145f198df63d2d7ec604a9d6efcb3e8daca89e91"
+      }
+    },
+    {
+      "reference": "7pm",
+      "generations": {
+        "32": "The show, in which Gordon Burns was the host, usually airs on Monday.",
+        "64": "The show, in which Gordon Burns was the host, usually airs on Monday.",
+        "128": "The show, in which Gordon Burns was the host, usually airs on Monday.",
+        "256": "The show, in which Gordon Burns was the host, usually airs on Mondays at 19:00.",
+        "512": "The show, in which Gordon Burns was the host, usually aired on Mondays at 19:00.",
+        "1024": "The show, in which Gordon Burns was the host, usually aired on Mondays at 7:00 PM.",
+        "4096": "The show, in which Gordon Burns was the host, usually aired on Mondays at 7:00 pm."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "561c378ca284bab34f735f05e21dae8653ca251f6480d6e4"
+      }
+    },
+    {
+      "reference": "1919",
+      "generations": {
+        "32": "The club was formed in 1909.",
+        "64": "The club was formed in 1997.",
+        "128": "The club was formed in 1996. Adam Johnson played for Middlesbrough and Watford as well",
+        "256": "The club was formed in 1996. Adam Johnson played for Middlesbrough and Watford as well",
+        "512": "The club was formed in 1992. Adam Johnson played for Middlesbrough and Watford as well",
+        "1024": "The club was formed in 1990. Adam Johnson played for Middlesbrough and Watford as well",
+        "4096": "The club was formed in 1970. Adam Johnson played for Middlesbrough and Watford as well"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "8e9e0bac1908657b2f48452fe70dd4f7ab765b9633b75627"
+      }
+    },
+    {
+      "reference": "no",
+      "generations": {
+        "32": "Yes, both Yoo-hoo and Faygo are carbonated drinks.",
+        "64": "Yes, both Yoo-hoo and Faygo are carbonated drinks.",
+        "128": "Yes, both Yoo-hoo and Faygo are carbonated drinks.",
+        "256": "Yes, both Yoo-hoo and Faygo are carbonated drinks.",
+        "512": "No, Yoo-hoo is not a carbonated drink. It is a soft drink. Faygo is a soft",
+        "1024": "No, Yoo-hoo is not a carbonated drink. It is a soft drink flavored with yam. Fay",
+        "4096": "No, Yoo-hoo is not a carbonated drink. It is a soft drink flavored with yam. Fay"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "87fd3f0590498461d595ff1823632c79b66cf313cf55fbb3"
+      }
+    },
+    {
+      "reference": "In 2002, Suining had a population of 658,798.",
+      "generations": {
+        "32": "Yes, both Qiongning and Shanghang had a population of 600,000 in",
+        "64": "Yes, according to the information provided in the text, both Qionghai and Shuining had a population of",
+        "128": "Yes, Qionghai had a population of 68,000 in 2002.",
+        "256": "Yes, Qionghai had a population of 658,798 in 2002",
+        "512": "No, Qionghai did not have a population of 658,798 in 20",
+        "1024": "Yes, Qionghai had a population of 658,798 in 2002",
+        "4096": "Yes, Qionghai had a population of 658,798 in 2002"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "78e73e15102e688a5b5f43155b11658907db8caa30fdb16e"
+      }
+    },
+    {
+      "reference": "Mika H\u00e4kkinen",
+      "generations": {
+        "32": "McLaren used the McLaren MP4/11 as their main racing car.",
+        "64": "McLaren MP4/11 was driven by Finnish former professional racing driver Jari-Matti Pitk\u00e4nen",
+        "128": "The Finnish former professional racing driver who drove the McLaren MP4/11B was Jarno Trulli.",
+        "256": "McLaren MP4/11B was driven by David Coulthard.",
+        "512": "McLaren MP4/11 was driven by David Coulthard.",
+        "1024": "McLaren MP4/11 was driven by David Coulthard.",
+        "4096": "Martin Brundle"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "220230ff5154e6f0ccad63965d06ce69a9226bd72cc32fa4"
+      }
+    },
+    {
+      "reference": "821",
+      "generations": {
+        "32": "The Rhythm and Blues Association (R&B) of America, which is responsible for awarding the Rhythm and Blues",
+        "64": "The Roud Folk Song Index of the nursery rhyme \"What Are Little Girls Made Of?\" was 101.",
+        "128": "The Roud Folk Song Index of the nursery rhyme \"What Are Little Girls Made Of?\" was 100.",
+        "256": "The Roud Folk Song Index of the nursery rhyme \"What Are Little Girls Made Of?\" was 100.",
+        "512": "The Roud Folk Song Index of the nursery rhyme \"What Are Little Girls Made Of\" was 10.",
+        "1024": "The Roud Folk Song Index of the nursery rhyme \"A Sailor Went to Sea\" was 101.",
+        "4096": "The Roud Folk Song Index of the nursery rhyme \"A Wise Old Owl\" was 7734."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "6320310adc4a826b1bb240c63ac1735b7b29e93a59782364"
+      }
+    },
+    {
+      "reference": "no",
+      "generations": {
+        "32": "Yes, both Portland International Airport and Gerald Ford International Airport are located in Oregon.",
+        "64": "Yes, both Portland International Airport and Gerald R. Ford International Airport are located in Oregon.",
+        "128": "Yes, both Portland International Airport and Gerald R. Ford International Airport are located in Oregon.",
+        "256": "Yes, both Portland International Airport and Gerald R. Ford International Airport are located in Oregon.",
+        "512": "Yes, both Portland International Airport and Gerald R. Ford International Airport are located in Oregon.",
+        "1024": "Yes, both Portland International Airport and Gerald R. Ford International Airport are located in Oregon.",
+        "4096": "Yes, both Portland International Airport and Gerald R. Ford International Airport are located in Oregon."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "ce14f5dd15a5819d08a11f04e015e35a6f3640119973f806"
+      }
+    },
+    {
+      "reference": "It's Always Sunny in Philadelphia",
+      "generations": {
+        "32": "The show that Robbie plays Robbie in is \"The Office.\"",
+        "64": "The series Robbie Tucker plays in that follows a group of friends who run an Irish bar is \"The Office.\"",
+        "128": "The series Robbie Tucker plays in that follows a group of friends who run an Irish bar is \"The Office.\"",
+        "256": "The series Robbie Tucker plays in that follows a group of friends who run an Irish bar is \"The Office.\"",
+        "512": "Robbie Tucker plays Robbie in the show \"The Office.\"",
+        "1024": "The series Robbie Tucker plays in that follows a group of friends who run an Irish bar is called \"Festive.\"",
+        "4096": "Fenmore Baldwin"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "26a5366c80c3a569c474a3990f3383beb125d34149e8ed3e"
+      }
+    },
+    {
+      "reference": "an acting career",
+      "generations": {
+        "32": "Brandon Routh moved to Manhattan in 2008 to pursue acting.",
+        "64": "Brandon James Routh moved to the city where Brian Ralston lives.",
+        "128": "Brandon James Routh moved to the city where Brian Ralston lives.",
+        "256": "Brandon Routh moved to the city where Brian Ralston lives.",
+        "512": "Brandon James Routh moved to the city where Brian Ralston lives because he was a student at the University of Iowa",
+        "1024": "Brandon James Routh moved to the city where Brian Ralston lives because he wanted to pursue a full-time acting career",
+        "4096": "Brandon James Routh moved to the city where Brian Ralston lives because he modeled and acted in order to earn his"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "e0a5da9581af9a4a573423cbdcf207c5436dc35ff8a9d380"
+      }
+    },
+    {
+      "reference": "British",
+      "generations": {
+        "32": "Moonlight",
+        "64": "Johann Strauss II",
+        "128": "The composer of the musical \"Moonlight\" that J. J. Stevens performed as Moonlight was an American composer.",
+        "256": "Jolyon James performed the role of Moonshadow in the 1999 film \"The Sound of Music\"",
+        "512": "Jolyon James performed the role of Moonshadow in the musical \"Cat Stevens\" by the composer Yusuf Islam.",
+        "1024": "The passage states that \"James directed the play This is the Moonshadow in Melbourne in 2002.\" Therefore",
+        "4096": "The composer of the musical Moonshadow that Jolyon James performed in is from the United Kingdom."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "0a44085d7963681015a69416470b86da02135ac722d6301b"
+      }
+    },
+    {
+      "reference": "BBC Formula One",
+      "generations": {
+        "32": "The winner of the 2013 Formula One Grand Prix at Silverstone was Lewis Hamilton.",
+        "64": "The winner of the 2013 SAE Formula One World Championship was Lewis Hamilton.",
+        "128": "The co-author of the 2013 Silverstone Silverstone Silverstone Silverstone Silverstone Silverstone Silverstone",
+        "256": "The co-commentator for the 2013 Group 6 Silverstone race was Allan McNish.",
+        "512": "The 2013 6 Hours of Silverstone was won by Allan McNish, who was a co-comment",
+        "1024": "The 2013 6 Hours of Silverstone was co-produced by Audi and Peugeot. Therefore, the",
+        "4096": "The winner of the 2013 6 Hours of Silverstone, a co-commentator for BBC Formula One"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "302ee593ca790dfb2dcbfd4341817fc64f8d106f65f61867"
+      }
+    },
+    {
+      "reference": "Drunter und Dr\u00fcber is a multiplayer board game invented by Klaus Teuber",
+      "generations": {
+        "32": "Yes, both \"Clown\" and \"Drunken\" were created by Leo Leo Leo Leo Leo Leo Leo Leo",
+        "64": "Yes, both Clans and Drunter und Drunter were created by Leo Colov.",
+        "128": "Yes, both Clans and Drunter und Drunter were created by Leo Colvin.",
+        "256": "Yes, both Clans and Drunter und Drunter were created by Leo Colvin.",
+        "512": "Yes, both Clans and Drunter und Dr\u00fcber were created by Leo Colovini.",
+        "1024": "Yes, both Clans and Drunter und Dr\u00fcber were created by Leo Colovini.",
+        "4096": "Yes, both Clans and Drunter und Dr\u00fcber were created by Leo Colovini."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "3acb0cc0a04a3f71078ee120e1b7ca4f089548b7cc8a8056"
+      }
+    },
+    {
+      "reference": "George Balanchine",
+      "generations": {
+        "32": "The last person to be mentioned is the dancer, who choreographed the Nutcracker.",
+        "64": "The last person who choreographed one who is said to be the last muse for the choreographer and starred in the Nut",
+        "128": "Adam Sandler",
+        "256": "The last muse for the choreographer is the lead dancer in the Nutcracker.",
+        "512": "Adam Cooper",
+        "1024": "The ballet dancer who choreographed one who is said to be the last muse for the choreographer and starred in the Nut",
+        "4096": "Lev Ivanov"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "b785963089bd7f81ee294751c688af85bfe2863dba623373"
+      }
+    },
+    {
+      "reference": "Wicked Twister",
+      "generations": {
+        "32": "Steel Venom is farther north than Wicked Twister.",
+        "64": "Steel Venom is farther north than Wicked Twister.",
+        "128": "Steel Venom is farther north.",
+        "256": "Steel Venom is farther north.",
+        "512": "Steel Venom is farther north.",
+        "1024": "Steel Venom is farther north.",
+        "4096": "Steel Venom is farther north, located in the northwest Washington region."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "8bcda9c521bb7cb5dcd9a8d4987bd5bcf4ec455a84c62f81"
+      }
+    },
+    {
+      "reference": "#364",
+      "generations": {
+        "32": "The 2013-2014 season of the American version of the popular teen drama series \"The",
+        "64": "The 2011 Newsweek ranking of the top 1,500 high schools in the United States",
+        "128": "High School Confidential ranked 1,500th in the 2009 Newsweek ranking of the top",
+        "256": "High School Confidential ranked 1,500th in the 2009 Newsweek ranking of the top",
+        "512": "High School Confidential ranked 15th in the 2009 Newsweek ranking of the top 1,",
+        "1024": "High School Confidential ranked 1,500th on the 2009 Newsweek ranking of the top",
+        "4096": "2009 Newsweek ranking of the top 1,500 high schools in the United States"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "6eafb48c7a974b5097cb4752eb3853dbac8f622173d24e44"
+      }
+    },
+    {
+      "reference": "\"Talk That Talk\"",
+      "generations": {
+        "32": "The song \"The Wanted\" by The Wanted was featured on their album \"The Wanted.\"",
+        "64": "The song \"Lose You to Love Me\" by The Wanted was featured on the album \"The Wanted\" by The",
+        "128": "The song \"Light\" by The Wanted was featured on the album \"The Wanted.\"",
+        "256": "The song \"Lightning\" by The Wanted came out ahead of \"Lightning\" by Rihanna on the UK Singles Chart",
+        "512": "The song \"We Found Love\" was featured on the album \"Talk to You Later\" by Rihanna.",
+        "1024": "The song \"We Found Love\" by Rihanna came out ahead of The Wanted's \"Lightning\" on the UK Singles",
+        "4096": "The song \"We Found Love\" was featured on Billie Joe Armstrong's album \"Clean Bandit\"."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "e4df9576e5cd102024e81baf94a43325335d0ba2d8892041"
+      }
+    },
+    {
+      "reference": "due to the onset and progression of Alzheimer's disease",
+      "generations": {
+        "32": "The CEO of the Denver Broncos football team, Peyton Manning, stepped down in 2017 after the team's",
+        "64": "The CEO of the football team based in Denver, Colorado, Gary Johnson, stepped down in 2015.",
+        "128": "The CEO of the football team based in Denver, Colorado, Pat Kubiak, stepped down in 201",
+        "256": "The CEO of the football team based in Denver, Colorado, Pat Riley, stepped down in 2014 due",
+        "512": "The CEO of the Denver Broncos, John Fox, stepped down in 2014 due to his health issues.",
+        "1024": "The CEO of the Denver Broncos, Joy Burns, stepped down in 2014 due to her battle with Alzheimer",
+        "4096": "The CEO of the Denver Broncos, Joy S. Burns, stepped down in 2014 due to her battle"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "3e4cce5082e968aec7f0c008b1acbd111f505d0579d1c9ee"
+      }
+    },
+    {
+      "reference": "duck",
+      "generations": {
+        "32": "The medium-sized waterfowl that live in the wetlands of the area are known as pheasants.",
+        "64": "The medium-sized waterfowl that can be found in the area of Harderfords Floodplain are the mallard",
+        "128": "The medium-sized waterfowl that Harderfords Floodplain supports are the wigeon and the mallard.",
+        "256": "The area of hardley flood is a wetland that supports populations of waterfowl, which are a medium-sized version",
+        "512": "Hardley Flood is an area of lagoons that support populations of medium-sized waterfowl. The waterfowl",
+        "1024": "Based on the passage, Hardley Flood is an area of lagoons that supports populations of waterfowl that are",
+        "4096": "The waterfowl that support populations in Hardley Flood are a medium-sized version of the duck species."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "1fd7df3ba224e985f87e976c7a4a67ddc1012a249a542bea"
+      }
+    },
+    {
+      "reference": "Father of Liberalism",
+      "generations": {
+        "32": "Roger St Clair Stuart",
+        "64": "Roger Stuart Woolhouse",
+        "128": "Roger Stuart Woolhouse is a biographer of a philosopher commonly known as John Locke.",
+        "256": "Roger Stuart Woolhouse is a biographer of a philosopher commonly known as John Locke.",
+        "512": "Roger Stuart Woolhouse is a biographer of a philosopher commonly known as Thomas Hobbes.",
+        "1024": "Roger Stuart Woolhouse is a biographer of a philosopher commonly known as John Locke.",
+        "4096": "John Locke"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "1650b91e6fb722111b6461fc9524295246c3bd3b1a342267"
+      }
+    },
+    {
+      "reference": "Ten Walls",
+      "generations": {
+        "32": "The song that became one of the most popular in Ibiza in 2019 was \"Ibiza\"",
+        "64": "The song that was one of the most popular in Ibiza in 2014 was \"I'm a Celebrity",
+        "128": "The Lithuanian producer best known for a popular song from Ibiza in 2014 was Jukka",
+        "256": "The song that was one of the most popular songs in Ibiza in 2014 and was produced by Lith",
+        "512": "The song that was one of the most popular songs in Ibiza in 2014 and was produced by Lith",
+        "1024": "The song that was one of the most popular songs in Ibiza in 2014 and for which Lithuan",
+        "4096": "The song that was one of the most popular songs in Ibiza in 2014 and was produced by a"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "c274ce731f680eb107c70386e2e341615378165ecc22799e"
+      }
+    },
+    {
+      "reference": "Pac-12 Conference",
+      "generations": {
+        "32": "The team Justin Bannan currently plays for is the New Orleans Saints.",
+        "64": "The team Justin Bannan currently plays for is the University of Colorado Boulder.",
+        "128": "The team Justin Bannan currently plays for is the University of Colorado.",
+        "256": "The team for which Justin Bannan played college football is the University of Colorado.",
+        "512": "The team for which Justin Bannan played college football is the Colorado State University (CSU) in the Mountain West",
+        "1024": "The team for which Justin Bannan played college football currently is the Colorado Buffels.",
+        "4096": "The team for which Justin Bannan played college football is the Colorado Buffaloes football program."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "e7875d33cdf7138818681e7bb2a13310bba28ea94550d64f"
+      }
+    },
+    {
+      "reference": "Alice's Adventures in Wonderland",
+      "generations": {
+        "32": "The Red Queen is a science fiction short story that uses the story \"Alice's Adventures in Wonderland\" by Lewis Carroll as",
+        "64": "The short story \"The Hunting of the Snark\" by Lewis Carroll is the sequel to \"Through the Looking-Glass",
+        "128": "The Red Queen's Race is a science fiction short story that uses the novel \"Through the Looking Glass\" by Lewis Carroll",
+        "256": "The Red Queen's Race is a science fiction short story that uses the Red Queen from the novel \"Through the Looking Glass",
+        "512": "The Red Queen's Race is a science fiction short story that uses the Red Queen's Race from a novel by Lewis Carroll",
+        "1024": "The Red Queen's Race is a science fiction short story that uses the Red Queen's race from a novel by Lewis Carroll",
+        "4096": "The Red Queen's Race is a science fiction short story that uses the Red Queen's race from a novel by Lewis Carroll"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "56dbceaf2e826fbb177035f03d7a263d62365856f21f39da"
+      }
+    },
+    {
+      "reference": "Levni Yilmaz",
+      "generations": {
+        "32": "Pamela \"Pam\" Greenberg Green",
+        "64": "Pamela \"Pam\" Greenberg Green",
+        "128": "Pamela B. Green.",
+        "256": "Pamela B. Green",
+        "512": "Pamela B. Green",
+        "1024": "Based on the information provided, Pamela B. Green is known for animation. The passage states that \"Lev Yilm",
+        "4096": "Pamela B. Green"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "1d81e1f410acc77f1d9a844f811045c2cecb0fdc9e717d41"
+      }
+    },
+    {
+      "reference": "Sonic Mania",
+      "generations": {
+        "32": "Christian Christian Christian Christian",
+        "64": "The side-scrolling platform game that Christian White was the project lead for was \"Plok!\"",
+        "128": "Plok!",
+        "256": "The side-scrolling platform game that Christian Whitehead was project lead on was Plok!.",
+        "512": "Super Ghouls 'n Ghosts",
+        "1024": "Super Ghouls 'n Ghosts",
+        "4096": "Super Ghouls 'n Ghosts"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "8fddd32ef1d88a5f8fde49152fc015eb80b3d60d1108d073"
+      }
+    },
+    {
+      "reference": "Chippewa County",
+      "generations": {
+        "32": "The highway H-16, which runs through the central part of Michigan, is known as H-16.",
+        "64": "The H-10 (H-10) is a major highway in the central part of Michigan, and it",
+        "128": "The H-1 County Expressway, also known as H-1 County Expressway, H-1 County Expressway",
+        "256": "The H-66 highway, also known as H-66, runs near the county seat of Grand Traverse County",
+        "512": "The H-63 highway runs near the county seat of Mackinac County, Michigan.",
+        "1024": "The H-63 highway runs near the county seat of Chippewa County, Michigan.",
+        "4096": "The H-63 highway runs near the county seat of Chippewa County."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "4b753aee2d76b79f12f1b8708dd61bde51405af6fe602520"
+      }
+    },
+    {
+      "reference": "yes",
+      "generations": {
+        "32": "No, Stanley Elverson and Anne Tyler are not from the same country.",
+        "64": "No, Stanley Elkin and Anne Tyler are not from the same country.",
+        "128": "No, Stanley Elkin and Anne Tyler are not from the same country.",
+        "256": "No, Stanley Elkin and Anne Tyler are not from the same country. They are both American authors.",
+        "512": "No, Stanley Elkin and Anne Tyler are not from the same country. They are both American authors.",
+        "1024": "No, Stanley Elkin and Anne Tyler are not from the same country.",
+        "4096": "No, Stanley Elkin and Anne Tyler are not from the same country. They are both American authors."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "a7c311f9f6423063e02c8236bdd83cc8059fcb9fe78b4fff"
+      }
+    },
+    {
+      "reference": "O",
+      "generations": {
+        "32": "To answer this question, I'll need to identify the director behind the Cirque du Soleil Cirque du Soleil",
+        "64": "Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le Le",
+        "128": "Le R\u00eave was created by the director behind the Cirque du Soleil production from 1998 onward",
+        "256": "The director behind Le R\u00e9veil, the Cirque du Soleil production from 1998 onward, was",
+        "512": "Based on the information provided in the text, Le R\u00eave was created by the director behind Cirque du Soleil",
+        "1024": "Based on the information provided in the text, Le R\u00eave was created by the director behind Cirque du Soleil",
+        "4096": "Le R\u00eave was created by the director behind Cirque du Soleil's 2005 World Aquatics"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "ea58013717bdbe9f0bad1991ed03d1afe3208bf514d9a2cd"
+      }
+    },
+    {
+      "reference": "Thames",
+      "generations": {
+        "32": "Waterloo Bridge and London's Waterloo Station are both located on the River Thames.",
+        "64": "Waterloo Bridge and London Eye have in common that they are both located in London, England.",
+        "128": "Waterloo Bridge and London Eye have a common river, the Thames.",
+        "256": "Waterloo Bridge and London Eye have in common that they are both located in London, England.",
+        "512": "Waterloo Bridge and London Eye have in common that they are both located in London, England.",
+        "1024": "Waterloo Bridge and London Eye have in common that they are both located in London, England.",
+        "4096": "Waterloo Bridge and London Eye have a common river, the Thames."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "b524574cca42824f963480aae00867719108113389d087d3"
+      }
+    },
+    {
+      "reference": "yes",
+      "generations": {
+        "32": "Yes, both Tantrix and Personal Preferences are types of games.",
+        "64": "Yes, both Tantrix and Personal Choices are types of games.",
+        "128": "Yes, both Tantrix and Personal Preference are types of games.",
+        "256": "Yes, both Tantrix and Personal Preference are types of games.",
+        "512": "Yes, both Tantrix and Personal Preference are types of games.",
+        "1024": "Yes, both Tantrix and Personal Preference are types of games.",
+        "4096": "Yes, both Tantrix and Personal Preference are types of games."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "795ed5382ff9378f90123aedc2b638c049411295c5678466"
+      }
+    },
+    {
+      "reference": "Elvis' Christmas Album",
+      "generations": {
+        "32": "Santa Claus Is Coming to Town",
+        "64": "Santa Claus Is Coming to Town",
+        "128": "Santa Claus Is Coming to Town",
+        "256": "Santa Claus Is Coming to Town",
+        "512": "Santa Bring My Baby was released on the fourth studio album in 1957.",
+        "1024": "Santa Bring My Baby Back was released on Elvis' fourth studio album in 1957.",
+        "4096": "Santa Bring My Baby Back was released on Elvis' fourth studio album in 1957, which was titled \""
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "826474c90684b1813df9324f779959a5e060d1cfc893a85f"
+      }
+    },
+    {
+      "reference": "the deadpan sketch group",
+      "generations": {
+        "32": "The group that Dianne and Joe Wilkinson were in is called \"The Diggers\".",
+        "64": "The BBC comedy group that Dianne Morgan and Joe Wilkinson were in is called \"The Dukes of Hazzard.\"",
+        "128": "The group that Dianne Morgan and Joe Wilkinson were a part of in the BBC comedy show \"Two Episodes of Mash\"",
+        "256": "The group Dianne Morgan and Joe Wilkinson are referred to as Two Episodes in the BBC comedy \"Two Episodes\".",
+        "512": "The group Dianne Morgan and Joe Wilkinson are part of in the BBC comedy \"Two Episodes of Mash\".",
+        "1024": "The group called Two Episodes of Mash that Dianne Morgan and Joe Wilkinson a part of in the BBC comedy \"Two Episodes",
+        "4096": "The group called Two Episodes of Mash that Dianne Morgan and Joe Wilkinson were part of in the BBC comedy \"Two Episodes"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "40b5d54934bcf22bb9267e605c49d46509f3bd41b1a34c31"
+      }
+    },
+    {
+      "reference": "2000 Summer Olympic Games",
+      "generations": {
+        "32": "To answer this question, I'll follow these steps:\n\n1. Identify the key information in the question.\n2. Search",
+        "64": "Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara Sara",
+        "128": "Sara Symington competed in the 2000 Summer Olympics held in Sydney, Australia.",
+        "256": "To answer this question, I'll follow these steps:\n\n1. Identify the key information in the question.\n2. Search",
+        "512": "Sara Symington competed in the 2000 Summer Olympics held in Sydney, Australia.",
+        "1024": "Sara Symington competed in the 2000 Summer Olympics held in Sydney, Australia.",
+        "4096": "Sara Symington competed in the 2000 Summer Olympics held in Sydney, Australia."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "c261ca6aeaf366815232e91db1ef4dc8408cec3750c38ee9"
+      }
+    },
+    {
+      "reference": "poet and novelist",
+      "generations": {
+        "32": "Both Lavinia Greenley and Nizar Hikmet are poets.",
+        "64": "Lavinia Greenia and Nazim Hikmet are both poets.",
+        "128": "Both Lavinia Greenlaw and N\u00e2z\u0131m Hikmet are poets.",
+        "256": "Lavinia Greenlaw and N\u00e2z\u0131m Hikmet have in common that they are both famous Turkish poets.",
+        "512": "Lavinia Greenlaw and N\u00e2z\u0131m Hikmet have in common that they are both famous Turkish poets.",
+        "1024": "Lavinia Greenlaw and N\u00e2z\u0131m Hikmet have in common that they are both famous Turkish poets.",
+        "4096": "Lavinia Greenlaw and N\u00e2z\u0131m Hikmet have in common that they are both writers."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "75d66ce7bb5fbcea2d942895c0b10144ba9a94282e2e9f15"
+      }
+    },
+    {
+      "reference": "Sun",
+      "generations": {
+        "32": "Gary was a member of the Apollo 11 mission, which was the first manned mission to land on the Moon.",
+        "64": "Gary Bennett was a member of the Space Shuttle program, and he was a key member of the Space Shuttle Columbia mission.",
+        "128": "Gary Bennett was a member of the Space Shuttle program, and he was a key member of the Space Shuttle Columbia mission.",
+        "256": "Gary L. Bennett was a member of the Space Shuttle program, and he was involved in the following space missions that have",
+        "512": "Gary L. Bennett was a part of the space missions that have a primary destination of Mars.",
+        "1024": "Gary L. Bennett was a part of the Voyager 1 and 2 missions, which have a primary destination of the",
+        "4096": "The primary destination of the space missions that Gary L. Bennett has been involved in is Mars."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "105e7f4d337799315ddf870acc4ff2a62a1e6cdf489086cd"
+      }
+    },
+    {
+      "reference": "PewDiePie",
+      "generations": {
+        "32": "The final episode of South Park Season 18 is titled \"The Final Countdown.\" It features a guest appearance by the",
+        "64": "The final two episodes of South Park Season 18 were guest appearances by the characters from the animated series \"The Simpsons",
+        "128": "The final two episodes of South Park Season 18 were guest appearances by the characters from the animated series \"The Simpsons",
+        "256": "The final two episodes of season eighteen of South Park were guest appearances by the characters from the animated series \"The Simpsons.\"",
+        "512": "The final two episodes of season eighteen of South Park were guested by a character named \"The Professor.\"",
+        "1024": "The final two episodes of season eighteen of South Park were guested by the eccentric and eccentrically eccentric Jean-Luc Pic",
+        "4096": "The final two episodes of season eighteen of South Park were dramatized by the eccentric explorer \"The Great Belzoni"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "3dc3db870ea907282d3160c597c4d618ae6ba2a6bdd712bb"
+      }
+    },
+    {
+      "reference": "Tommy",
+      "generations": {
+        "32": "\"Sweet Little Sixteen\" from the album \"The Dark Side of the Moon\" reached No. 4 on the",
+        "64": "The song that reached No. 4 on the UK charts and No. 19 on the US charts is \"",
+        "128": "The song from The Beatles' fourth studio album that reached No. 4 on the UK charts and No. 1",
+        "256": "The song from the fourth studio album that made The Who reach No. 4 on the UK charts and No. ",
+        "512": "The song from the fourth studio album that reached No. 4 on the UK charts and No. 19 on",
+        "1024": "The song from the fourth studio album that reached No. 4 on the UK charts and No. 19 on",
+        "4096": "\"Blackbird\" from The Who's fourth studio album \"The Longest Yard\" reached No. 4 on the"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "60ec93a22fbcb65eeadd9f1d2b3c8e4ed44d3a2c4285b168"
+      }
+    },
+    {
+      "reference": "Miller v. California",
+      "generations": {
+        "32": "Based on the information provided in the passage, Gates v. California was brought first. The passage states that \"Gates",
+        "64": "Based on the information provided in the passage, Gates v. California was brought to court first. The passage states that \"",
+        "128": "Miller v. California was brought to court first.",
+        "256": "Based on the information provided in the passage, Gates v. Collier was brought to court first. The passage states that",
+        "512": "Based on the information provided, Gates v. Collier was brought to court first. The passage states that \"Miller v",
+        "1024": "Based on the information provided in the passage, Gates v. Collier was brought to court first. The passage states:",
+        "4096": "Miller v. California"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "fc6267db9ba02bbb251960231bc87251c581110e4e2b5f3f"
+      }
+    },
+    {
+      "reference": "Umina Beach, New South Wales",
+      "generations": {
+        "32": "The suburb Tessa grew up in is Magherafelt.",
+        "64": "The suburb mentioned in the question is Magrath.",
+        "128": "The suburb mentioned in the question is Magrathorne.",
+        "256": "The name of this suburb within the Central Coast Council local government area is Shelly Beach.",
+        "512": "The name of this suburb within the Central Coast Council local government area where Tessa, of Microwave Jenny, grew up is",
+        "1024": "The name of this suburb within the Central Coast Council local government area where Tessa, of Microwave Jenny, grew up is",
+        "4096": "The name of this suburb within the Central Coast Council local government area where Tessa, of Microwave Jenny, grew up is"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "d7d92c85b8becc33e60fc03507933f8eaf53b5e1067286de"
+      }
+    },
+    {
+      "reference": "yes",
+      "generations": {
+        "32": "No, Pothos and Tibboc are not both flowering plants. Pothos is a vine, while Tib",
+        "64": "No, Pothos and Tibbocn are not both flowering plants. Pothos is a vine, while",
+        "128": "No, Pothos and Tibb are not both flowering plants.",
+        "256": "No, Pothos and Tibbocn are not both flowering genus of plants. Pothos is a genus",
+        "512": "No, Pothos and Tibouchina are not both flowering genera of plants. Pothos is a genus of",
+        "1024": "No, Pothos and Tibouchina are not both flowering genera of plants. Pothos is a genus of",
+        "4096": "No, Pothos and Tibouchina are not both flowering genera of plants. Pothos is a genus of"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "9dc6d234e2406aef691ea02ddc2064f343fc30cbc534c937"
+      }
+    },
+    {
+      "reference": "November",
+      "generations": {
+        "32": "The animated series \"Kent on Kent\" ended in September 2009.",
+        "64": "The animated series \"Kent\" was originally created by Kent Scott, but it was later produced by the Fox Network. The",
+        "128": "The animated series \"Kent Scott\" ended in September 2002, after the show began in September 2",
+        "256": "The animated series \"Kent Scott\" ended in September 2002, after the show began in September 2",
+        "512": "The animated series \"Kent Scott\" ended after beginning in September of 2002 on \"Nick on CBS\".",
+        "1024": "The animated series \"Kent Scott\" ended after beginning in September of 2002 on \"Nick on CBS\".",
+        "4096": "The animated series \"Kent Scott\" ended after beginning in September of 2002 on \"Nick on CBS\"."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "232c2ba7b8bb5f22b77e5c55961d0cd0fe673d26870e157b"
+      }
+    },
+    {
+      "reference": "100 metres",
+      "generations": {
+        "32": "Usain Bolt",
+        "64": "Usain Bolt",
+        "128": "Usain Bolt",
+        "256": "Usain Bolt",
+        "512": "Based on the information provided, Harold Davis was a former record holder in the 100 meters. The passage states",
+        "1024": "Based on the information provided in the passage, Harold Davis was a former record holder for the 100 meters.",
+        "4096": "Usain Bolt is the former record holder in the 100 meters, but Harold Davis is the current record holder"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "81d43196cac0effe1645b207f826a30550efc3126c35371e"
+      }
+    },
+    {
+      "reference": "Claudio Javier L\u00f3pez",
+      "generations": {
+        "32": "The retired Argentine footballer who played as a forward for Valencia CF was Juan Carlos \"Chico\" P\u00e9rez.",
+        "64": "The retired Argentine footballer who played as a forward and was a main player for Valencia CF was Luis Alberto.",
+        "128": "The retired Argentine footballer who played as a forward and was a main player for Valencia CF was Mario Kempes.",
+        "256": "The retired Argentine footballer who played as a forward and was a main player for Valencia CF CF was Alberto Kempes.",
+        "512": "The retired Argentine footballer who played as a forward and was a main player for Valencia CF was Mario Alberto Kempes.",
+        "1024": "The retired Argentine footballer who played as a forward and was a main player for Valencia CF was Mario Alberto Kempes.",
+        "4096": "Jos\u00e9 Ra\u00fal Aveiro Lamas"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "ab016faac478c4acc6e9ed3ed87f9e29dbed47fd946be244"
+      }
+    },
+    {
+      "reference": "Himalchuli has three main peaks: East (7893 m), West (7540 m) and North (7371 m)",
+      "generations": {
+        "32": "To determine which mountain is higher, I'll compare the heights of both:\n\n1. Tongshanjiu (Tong",
+        "64": "To determine which mountain is higher, I'll compare the heights of both:\n\n1. Tongshanjiabu: ",
+        "128": "To determine which mountain is higher between Tongshanjiabu and Himalchuli, we need to compare their heights:\n\n",
+        "256": "To determine which mountain is higher, I'll compare the heights of Tongshanjiabu and Himalchuli:\n\n1",
+        "512": "To determine which mountain is higher, I'll compare the heights of Tongshanjiabu and Himalchuli:\n\n1",
+        "1024": "To determine which mountain is higher between Tongshanjiabu and Himalchuli, I'll compare their heights:\n\n1",
+        "4096": "Tongshanjiabu is higher than Himalchuli."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "99635fd2d7a227cb3360253cf0f5759ed87bbac33593d830"
+      }
+    },
+    {
+      "reference": "\"Currer Bell\"",
+      "generations": {
+        "32": "The novel \"El Ardiente\" was published under the pseudonym \"El Ardiente\" by the author Jos\u00e9 Mar\u00eda de",
+        "64": "The novel published under the pseudonym \"El Ardiente\" was \"El Ardiente\" itself.",
+        "128": "The telenovela \"El Ardiente\" was based on a novel published under the pen name \"Luke\".",
+        "256": "The telenovela \"El Ardiente\" was based on a novel published under the pen name \"Luke\".",
+        "512": "The telenova \"El Ardiente Secreto\" was based on a novel published under the pen name Pauline",
+        "1024": "The telenova \"El Ardiente Secrete\" was based on a novel published under the pen name \"Pauline",
+        "4096": "The telenova \"El Ardiente Secreto\" was based on a novel published under the pen name \"Paul"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "88b095fb93df1d962625daa1796a46ce4721c316b0ab819b"
+      }
+    },
+    {
+      "reference": "Washington State",
+      "generations": {
+        "32": "Mike Leach currently coaches the Kansas Jayhawks at Kansas State University.",
+        "64": "Mike Leach currently coaches the Kansas Jayhawks at Kansas State University.",
+        "128": "Mike Leach currently coaches the Kansas Jayhawks at Kansas State University.",
+        "256": "Mike Leach currently coaches the Texas A&M University (TAMU) football team.",
+        "512": "Mike Leach currently coaches the Texas Longhorns at Rice University.",
+        "1024": "Mike Leach currently coaches the Texas Tech Red Raiders at North Texas University.",
+        "4096": "Mike Leach currently coaches at the University of North Dakota."
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "47b3fb2eb0b90839a7887fa2138662a58c0170c96479190a"
+      }
+    },
+    {
+      "reference": "yes",
+      "generations": {
+        "32": "No, the Tundra Mine and the Negus Mine were located in different countries.",
+        "64": "No, the Tundra Mine and the Negus Mine were located in different countries.",
+        "128": "No, the Tundra Mine and Negus Mine were not located in the same country.",
+        "256": "No, the Tundra Mine and Negus Mine were not located in the same country.",
+        "512": "No, the Tundra Mine and Negus Mine were not located in the same country.",
+        "1024": "No, the Tundra Mine and Negus Mine were not located in the same country.",
+        "4096": "No, the Tundra Mine and Negus Mine were not located in the same country. The Tundra Mine is in"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "de85aaa5c535ba20bdcad5fbabfe13a03687374265a57b44"
+      }
+    },
+    {
+      "reference": "Constantine",
+      "generations": {
+        "32": "The movie that has Rich Lee's 3-D previs directed by Francis Ford Coppola is \"The Godfather.\"",
+        "64": "The movie that has Rich Lee's 3-D previs directed by Francis Ford Coppola is \"The Godfather.\"",
+        "128": "The movie directed by Francis Ford Coppola with 3 D previs is \"The Godfather.\"",
+        "256": "The movie directed by Francis Lawrence is \"Constantine.\"",
+        "512": "The movie directed by Francis Lawrence is \"Constantine,\" which has 3 3D previs.",
+        "1024": "Based on the information provided in the text, the movie that has Rich Lee's 3D previsualizations directed by",
+        "4096": "The movie that has Rich Lee's 3-D previsualizations directed by Francis Lawrence is \"What's So Different?"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "01aff89f9ce55470c12450b595c268a225a638582dac204f"
+      }
+    },
+    {
+      "reference": "Joe Gooch",
+      "generations": {
+        "32": "To determine who was born later, we need to compare their birth years:\n\n1. Jerry Garcia was born on January ",
+        "64": "To determine who was born later, we need to compare their birth years:\n\n1. Jerry Garcia was born on January ",
+        "128": "To determine who was born later, we need to compare the birth years of Jerry Garcia and Joe Gooch.\n\n1",
+        "256": "Based on the information provided in the passage, Joe Gooch was born later than Jerry Garcia. The passage states that",
+        "512": "Based on the information provided in the passage, Joe Garcia was born later than Jerry Garcia. The passage states that \"Joe",
+        "1024": "Based on the information provided in the passage, Jerry Garcia was born later than Joe Gooch. The passage states that",
+        "4096": "Jerry Garcia"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "dc14a859291c1d678432626f6f7974f8ecca536f4b7bdd6c"
+      }
+    },
+    {
+      "reference": "Albert Park",
+      "generations": {
+        "32": "The inner suburb that hosted the 1957 Inner West Inner West Inner West Inner West Inner West Inner West Inner",
+        "64": "The inner suburb that hosted the 1957 1st Round of the Australian Football League (AFL)",
+        "128": "The inner suburb that hosted the 1956 Inner West Inner West Inner West Inner West Inner West Inner West Inner",
+        "256": "The 1956 VFL Night Premiership Cup games were played at Albert Park, an inner suburb of Melbourne that",
+        "512": "Albert Park",
+        "1024": "Albert Park",
+        "4096": "Albert Park"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "4d6aafffd109cb61fd543f44bda770fda0cf1e1c3798548b"
+      }
+    },
+    {
+      "reference": "Louisville",
+      "generations": {
+        "32": "Cleveland",
+        "64": "Broadway Arena and Freedom Hall are landmarks of Cleveland, Ohio.",
+        "128": "Cleveland",
+        "256": "Broadway Arena and Freedom Hall are landmarks of Cleveland, Ohio.",
+        "512": "Broadbent Arena and Freedom Hall are landmarks of Cleveland, Ohio.",
+        "1024": "Broadbent Arena and Freedom Hall are landmarks of Cleveland, Ohio.",
+        "4096": "Cleveland"
+      },
+      "metadata": {
+        "task": "hotpotqa",
+        "id": "90caafc7fe51eee4143874971f67bb3e0107d26179c437f7"
+      }
+    }
+  ]
+}
