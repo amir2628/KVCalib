@@ -20,8 +20,12 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install project (dev extra)
-        run: pip install -e ".[dev]"
+      # `kvpress` extra is required too, not just `dev`: tests/unit/test_backends.py
+      # constructs Press objects (no real model/generation, hence not gpu-marked)
+      # but Backend.apply() lazily imports kvpress internally -- without this extra
+      # installed, that import fails even though the test itself needs no hardware.
+      - name: Install project (dev + kvpress extras)
+        run: pip install -e ".[dev,kvpress]"
 
       # Fast tiers only: unit, property, integration. tests/coverage_validation is
       # excluded on purpose -- it's the "gpu" tier, requiring a real model +
