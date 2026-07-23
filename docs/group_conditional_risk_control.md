@@ -4,7 +4,9 @@
 query group -- task category, context-length bucket, or any other key present in
 `CalibrationPrompt.metadata` -- instead of one budget calibrated against the pooled
 population. This page explains what it buys, what it costs, and, most importantly,
-what it does *not* yet do.
+what it does *not* yet do. See
+[`docs/coverage_validation/group_conditional_coverage.md`](coverage_validation/group_conditional_coverage.md)
+for both sides of that argument validated on real data, not just the theory below.
 
 ## Scope: analysis/reporting only, not yet a deployment change
 
