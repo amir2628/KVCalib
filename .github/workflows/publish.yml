@@ -1,0 +1,51 @@
+name: publish
+
+# Triggered by pushing a version tag (e.g. v0.4.0) -- see CONTRIBUTING.md for the
+# actual release process this triggers from, including where the manual-approval
+# safety net lives now that there's no separate "draft a Release" pause.
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build
+        run: pip install build
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: [build]
+    runs-on: ubuntu-latest
+    # PyPI Trusted Publishing (OIDC) -- no API token or secret stored or
+    # referenced anywhere in this file. Requires a pending publisher registered
+    # on PyPI's project settings for this repo/workflow/environment combination.
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Download dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
