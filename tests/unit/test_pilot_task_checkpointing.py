@@ -9,7 +9,7 @@ import json
 import pytest
 
 from kvcalib.backends import H2OBackend
-from tests.coverage_validation import pilot_task
+from coverage_validation import pilot_task
 
 _FAKE_RECORDS = [
     {"_id": f"id{i}", "context": f"context {i} " * 20, "input": f"question {i}?", "answers": [f"answer{i}"]}
