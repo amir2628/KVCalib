@@ -1,6 +1,7 @@
 import pytest
 
 from kvcalib import CalibrationPrompt, Calibrator
+from kvcalib.core.risk_control import MondrianRiskControl
 from kvcalib.core.validation import InsufficientCalibrationDataError, MonotonicityViolationError
 
 
@@ -82,3 +83,63 @@ def test_properties_raise_before_fit():
         _ = calibrator.calibrated_budget
     with pytest.raises(RuntimeError):
         _ = calibrator.guarantee
+
+
+def _group_conditional_prompts():
+    # Matches tests/unit/test_risk_control.py::_mondrian_calibration's loss shape:
+    # "big" (n=5) is correct at every budget (loss 0 everywhere, clears n_min=4 for
+    # alpha=0.3 and gets its own, tighter budget); "small" (n=2) is wrong only at
+    # budget=1 but is below n_min so it must fall back to the pooled result.
+    big = [
+        CalibrationPrompt(prompt=f"big{i}", reference_answer="yes", metadata={"task": "big"})
+        for i in range(5)
+    ]
+    small = [
+        CalibrationPrompt(prompt=f"small{i}", reference_answer="yes", metadata={"task": "small"})
+        for i in range(2)
+    ]
+    return big + small
+
+
+def test_fit_with_group_conditional_method_populates_group_results(monkeypatch):
+    def answer(budget, prompt):
+        if prompt.startswith("small") and budget == 1:
+            return "no"
+        return "yes"
+
+    _install_fake_generation(monkeypatch, answer)
+    prompts = _group_conditional_prompts()
+    method = MondrianRiskControl(group_by="task")
+    calibrator = Calibrator(alpha=0.3, backend=_FakeBackend(), method=method)
+
+    result = calibrator.fit(prompts, model=object(), budget_grid=[1, 2, 3], tokenizer=object())
+
+    assert result.calibrated_budget == 2  # pooled, unchanged top-level meaning
+    assert result.group_results is not None
+    big = result.group_results["big"]
+    assert big.n_group == 5
+    assert big.calibrated_budget == 1  # tighter than the pooled budget
+    assert not big.fell_back_to_global
+    assert "not currently what gets served" in big.guarantee
+
+    small = result.group_results["small"]
+    assert small.n_group == 2
+    assert small.fell_back_to_global
+    assert small.calibrated_budget == result.calibrated_budget
+    assert "falling back to the pooled" in small.guarantee
+
+
+def test_fit_raises_on_missing_group_metadata(monkeypatch):
+    _install_fake_generation(monkeypatch, lambda budget, prompt: "yes")
+    prompts = [CalibrationPrompt(prompt=f"p{i}", reference_answer="yes", metadata={"task": "a"}) for i in range(3)]
+    prompts.append(CalibrationPrompt(prompt="p_no_meta", reference_answer="yes"))  # missing "task"
+    method = MondrianRiskControl(group_by="task")
+    calibrator = Calibrator(alpha=0.3, backend=_FakeBackend(), method=method)
+
+    with pytest.raises(ValueError, match="metadata"):
+        calibrator.fit(prompts, model=object(), budget_grid=[1, 2], tokenizer=object())
+
+
+def test_method_param_accepts_a_risk_control_method_instance():
+    calibrator = Calibrator(alpha=0.1, backend=_FakeBackend(), method=MondrianRiskControl(group_by="task"))
+    assert calibrator.method_name == "MondrianRiskControl"

@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from kvcalib.core.result import CalibrationResult, RiskCurvePoint
+from kvcalib.core.result import CalibrationResult, GroupCalibrationResult, RiskCurvePoint
 from kvcalib.core.types import CalibrationPrompt
 from kvcalib.persistence.audit_log import AuditRecord, append_audit_record, read_audit_log
 from kvcalib.persistence.state_store import hash_calibration_set, load_state, save_state
@@ -30,6 +30,38 @@ def test_state_round_trips_exactly(tmp_path):
     save_state(result, path)
     loaded = load_state(path)
     assert loaded == result
+
+
+def test_state_round_trips_with_group_results(tmp_path):
+    result = _sample_result().model_copy(
+        update={
+            "group_results": {
+                "qa": GroupCalibrationResult(
+                    group="qa",
+                    n_group=200,
+                    calibrated_budget=384,
+                    guarantee="Expected ... for group task='qa' ...",
+                    risk_curve=[RiskCurvePoint(budget=384, empirical_loss=0.02, corrected_risk=0.03)],
+                    fell_back_to_max_budget=False,
+                    fell_back_to_global=False,
+                ),
+                "summarization": GroupCalibrationResult(
+                    group="summarization",
+                    n_group=10,
+                    calibrated_budget=512,
+                    guarantee="Falling back to the pooled guarantee ...",
+                    risk_curve=[RiskCurvePoint(budget=512, empirical_loss=0.03, corrected_risk=0.045)],
+                    fell_back_to_max_budget=False,
+                    fell_back_to_global=True,
+                ),
+            }
+        }
+    )
+    path = tmp_path / "calibration_grouped.json"
+    save_state(result, path)
+    loaded = load_state(path)
+    assert loaded == result
+    assert loaded.group_results["summarization"].fell_back_to_global
 
 
 def test_calibration_set_hash_is_stable_and_content_sensitive():

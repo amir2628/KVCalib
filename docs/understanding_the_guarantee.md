@@ -61,8 +61,10 @@ whole project. Two concrete failure patterns to watch for:
   guarantee in Phase 1/2 -- only the overall (marginal) population average is
   controlled. A single global budget is therefore necessarily conservative for
   whichever query type in your calibration set is hardest; Phase 3's
-  group-conditional extension addresses this at the cost of needing more
-  calibration data per group.
+  `MondrianRiskControl` addresses this at the cost of needing more calibration
+  data per group -- see `docs/group_conditional_risk_control.md`. Note that even
+  with that extension, `risk_controlled_cache()` still serves a single pooled
+  budget; the per-group numbers are analysis/reporting only as of Phase 3.
 
 ## KVCalib's guarantee vs. H2O's own guarantee
 
