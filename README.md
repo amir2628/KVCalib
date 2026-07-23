@@ -74,6 +74,11 @@ is measuring eviction's real effect. The core calibration math
 (`kvcalib.core`) has no such dependency and can be tested and used standalone (e.g.
 against precomputed loss curves).
 
+Optional: `pip install "kvcalib[otel]"` (or `.[otel]` from a checkout) adds
+`opentelemetry-api` for `kvcalib.telemetry.otel_export`'s span/event export
+(`export_calibration_span`, `export_generation_event`) -- this is opt-in and
+caller-driven, not required for calibration or deployment.
+
 ## Quickstart
 
 ```python

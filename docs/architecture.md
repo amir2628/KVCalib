@@ -4,16 +4,28 @@
 
 ```
 core/
-  types.py           CalibrationPrompt (input data model)
-  risk_control.py     RiskControlMethod interface + ConformalRiskControl (CRC)
+  types.py           CalibrationPrompt (input data model; .metadata used by group-conditional calibration)
+  risk_control.py     RiskControlMethod interface + ConformalRiskControl (CRC) + MondrianRiskControl (Phase 3)
   validation.py        monotonicity check, minimum-n guard, exchangeability caveat
-  result.py            CalibrationResult (output data model) + guarantee-text rendering
+  result.py            CalibrationResult/GroupCalibrationResult (output data models) + guarantee-text rendering
   calibrator.py        Calibrator: ties the above together into .fit()/.recalibrate()/.save()/.load()
 backends/
   base.py              Backend protocol
   h2o.py               H2OBackend: thin pass-through to kvpress.ObservedAttentionPress
+  snapkv.py            SnapKVBackend: thin pass-through to kvpress.SnapKVPress (Phase 2)
+  pyramidkv.py         PyramidKVBackend: thin pass-through to kvpress.PyramidKVPress (Phase 2; excluded from
+                       coverage validation on non-CUDA hardware, see README)
+  streamingllm.py      StreamingLLMBackend: thin pass-through to kvpress.StreamingLLMPress (Phase 2)
 losses/
   exact_match.py       ExactMatchLoss: 1 - exact_match(generated, reference_answer)
+  metric_degradation.py  MetricDegradationLoss: relative token-F1 degradation (Phase 2; parked, not validated
+                       -- see README)
+monitor/
+  aci.py                ACIDriftMonitor: online drift detection via Adaptive Conformal Inference (Phase 2)
+  streaming.py           StreamingCalibrator: windowed recalibration triggered by ACIDriftMonitor (Phase 4)
+  exceptions.py          GuaranteeInvalidatedError
+telemetry/
+  otel_export.py         OpenTelemetry span/event export for calibration and generation decisions (Phase 4)
 runtime/
   generation.py         generate_with_budget: run one (backend, budget, prompt) through kvpress
   risk_controlled_cache.py   RiskControlledCache: the deploy-time drop-in kvpress press
