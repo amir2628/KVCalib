@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  fast-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install project (dev extra)
+        run: pip install -e ".[dev]"
+
+      # Fast tiers only: unit, property, integration. tests/coverage_validation is
+      # excluded on purpose -- it's the "gpu" tier, requiring a real model +
+      # kvpress backend on real hardware. That suite stays a local, manual,
+      # hardware-dependent run; it is not meant to run in CI and is not mocked
+      # here.
+      - name: Run fast test tiers
+        run: pytest tests/unit tests/property tests/integration -m "not gpu" -v
