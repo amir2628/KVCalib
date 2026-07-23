@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "kvcalib"
-version = "0.1.0"
+version = "0.4.0"
 description = "Distribution-free statistical guarantees for KV-cache eviction budgets, calibrated on your own workload."
 readme = "README.md"
 license = "Apache-2.0"
@@ -36,18 +36,22 @@ kvpress = [
     "transformers>=4.45",
     "torch>=2.2",
 ]
+otel = [
+    "opentelemetry-api>=1.20",
+]
 dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",
     "hypothesis>=6.100",
+    "opentelemetry-sdk>=1.20",
 ]
 
 [project.scripts]
 kvcalib = "kvcalib.cli.main:app"
 
 [project.urls]
-Homepage = "https://github.com/kvcalib/kvcalib"
-Repository = "https://github.com/kvcalib/kvcalib"
+Homepage = "https://github.com/amir2628/KVCalib"
+Repository = "https://github.com/amir2628/KVCalib"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/kvcalib"]

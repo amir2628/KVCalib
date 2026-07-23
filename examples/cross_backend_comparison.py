@@ -1,45 +1,24 @@
 """Compare calibrated budgets across two eviction backends at the same target alpha.
 
-Phase 1 ships only `H2OBackend` as a library-level `Backend` -- `SnapKVBackend` and
-friends are Phase 2 (see the project roadmap). To show what a cross-backend
-comparison looks like without waiting for that, this example defines a second,
-example-only `Backend` around `kvpress.SnapKVPress` directly, using nothing but the
-public `Backend` protocol. It is not shipped as part of the library.
+Both `H2OBackend` and `SnapKVBackend` are real, library-shipped `Backend`
+implementations (Phase 2 added `SnapKVBackend`, `PyramidKVBackend`, and
+`StreamingLLMBackend` alongside Phase 1's `H2OBackend`) -- see
+`docs/coverage_validation/cross_backend_comparison.md` for the real, repeat-split
+validated version of this comparison, on real data, across all three
+non-hardware-limited backends. This example is a small, fast, illustrative version
+of the same idea for a tiny hand-written calibration set.
 
 Run with: python examples/cross_backend_comparison.py
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from kvcalib import CalibrationPrompt, Calibrator
-from kvcalib.backends import H2OBackend
+from kvcalib.backends import H2OBackend, SnapKVBackend
 
 MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
-
-
-@dataclass
-class _ExampleSnapKVBackend:
-    """Example-only `Backend`: thin pass-through to `kvpress.SnapKVPress`.
-
-    Not part of the library's `backends/` package -- see module docstring.
-    """
-
-    name: str = "snapkv-example"
-
-    def apply(self, model, budget: int, context_length: int):
-        from kvpress import SnapKVPress
-
-        ratio = 0.0 if budget >= context_length else 1.0 - (budget / context_length)
-        # SnapKV scores tokens using an "observation window" of the most recent
-        # window_size query positions; it must be shorter than the (tiny) prompts
-        # this example uses, unlike the default window_size=64.
-        window_size = min(64, max(1, context_length // 2))
-        return SnapKVPress(compression_ratio=ratio, window_size=window_size)
-
 
 _ANSWER_SUFFIX = " Answer with just the city name, no extra words."
 _FACTS = [
@@ -75,7 +54,7 @@ def main() -> None:
     alpha = 0.1
 
     results = {}
-    for backend in [H2OBackend(), _ExampleSnapKVBackend()]:
+    for backend in [H2OBackend(), SnapKVBackend()]:
         calibrator = Calibrator(alpha=alpha, backend=backend)
         calibrator.fit(CALIBRATION_SET, model, budget_grid=budget_grid, tokenizer=tokenizer)
         results[backend.name] = calibrator.calibrated_budget

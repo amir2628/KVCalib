@@ -123,6 +123,7 @@ def compute_or_load_loss_matrix(
     force: bool = False,
     require_full_context: bool = False,
     loss: Any = None,
+    checkpoint_every: int = 1,
 ) -> tuple[np.ndarray, list[dict[str, Any]]]:
     """Real model + real `kvpress` backend loss matrix, cached to disk by content key.
 
@@ -138,15 +139,32 @@ def compute_or_load_loss_matrix(
     passing a different loss (e.g. `MetricDegradationLoss()`) against an
     already-cached backend/task/n combination recomputes the loss matrix from the
     cached generations instead of re-running the model.
+
+    Checkpointing: the cache file is written after every `checkpoint_every`
+    completed prompts (default: every single prompt), not only once at the end of
+    the full loop -- real generation for a large `n` can run for hours, and losing
+    all of it to an interruption partway through is a real cost, not a
+    hypothetical one. A partial cache (fewer records than `n`) is resumed from
+    rather than restarted: `build_prompts` is deterministic given the same
+    `task_name`/`n`/`seed` (and the underlying LongBench dataset, which is
+    static), so re-deriving the full prompt list and skipping the prompts already
+    present in the partial cache is safe -- but only after checking each cached
+    record's `metadata.id` against the freshly-rebuilt prompt at that index, so a
+    changed seed/task/dataset revision raises rather than silently resuming from a
+    mismatched cache.
     """
     loss_fn = loss or ExactMatchLoss()
     CACHE_DIR.mkdir(exist_ok=True)
     tag = "full" if require_full_context else "trunc"
     cache_path = CACHE_DIR / f"{task_name}_{backend.name}_n{n}_maxdoc{max_doc_tokens}_{tag}_seed{seed}.json"
+
+    cached_records: list[dict[str, Any]] = []
     if cache_path.exists() and not force:
         data = json.loads(cache_path.read_text())
         if data["budget_grid"] == list(budget_grid):
-            return _score_records(data["records"], budget_grid, loss_fn), data["records"]
+            cached_records = data["records"]
+            if len(cached_records) >= n:
+                return _score_records(cached_records[:n], budget_grid, loss_fn), cached_records[:n]
 
     prompts = build_prompts(
         task_name,
@@ -156,8 +174,18 @@ def compute_or_load_loss_matrix(
         seed=seed,
         require_full_context=require_full_context,
     )
-    records = []
-    for p in prompts:
+    for i, r in enumerate(cached_records):
+        if r["metadata"]["id"] != prompts[i].metadata["id"]:
+            raise ValueError(
+                f"Partial cache at {cache_path} does not match the current prompt sample "
+                f"at index {i} (cached id={r['metadata']['id']!r}, expected "
+                f"id={prompts[i].metadata['id']!r}) -- refusing to resume from a mismatched "
+                f"cache. Delete the cache file or confirm task/n/seed haven't changed."
+            )
+
+    records = list(cached_records)
+    for i in range(len(records), len(prompts)):
+        p = prompts[i]
         generations = {
             str(budget): generate_with_budget(
                 model, tokenizer, backend, budget, p.prompt, max_new_tokens=max_new_tokens
@@ -167,9 +195,10 @@ def compute_or_load_loss_matrix(
         records.append(
             {"reference": p.reference_answer, "generations": generations, "metadata": p.metadata}
         )
+        if (i + 1) % checkpoint_every == 0 or (i + 1) == len(prompts):
+            cache_path.write_text(json.dumps({"budget_grid": list(budget_grid), "records": records}, indent=2))
 
     losses = _score_records(records, budget_grid, loss_fn)
-    cache_path.write_text(json.dumps({"budget_grid": list(budget_grid), "records": records}, indent=2))
     return losses, records
 
 
