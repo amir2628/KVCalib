@@ -15,6 +15,7 @@ from kvcalib import CalibrationPrompt, Calibrator
 from kvcalib.backends import H2OBackend
 from kvcalib.core.risk_control import ConformalRiskControl
 from kvcalib.core.validation import MonotonicityViolationError, monotonicity_check
+from kvcalib.monitor.aci import ACIDriftMonitor, GuaranteeInvalidatedError
 
 from .pilot_task import compute_or_load_loss_matrix
 from .test_known_task import BUDGET_GRID, MAX_DOC_TOKENS, MODEL_ID, N_PROMPTS, model_and_tokenizer  # noqa: F401
@@ -161,3 +162,115 @@ def test_broken_exchangeability_exceeds_target_risk(model_and_tokenizer):
         "two tasks aren't different enough or the model isn't sensitive enough to "
         "eviction on either to make this a meaningful negative control"
     )
+
+
+def _replay(monitor: ACIDriftMonitor, per_prompt_losses: np.ndarray) -> tuple[int | None, list[dict]]:
+    """Feed a real per-prompt loss vector, in its stored (real sampling) order,
+    through `monitor` one prompt at a time. Returns (trip_step, trace) -- trip_step
+    is the 1-indexed round `GuaranteeInvalidatedError` was raised at, or None if the
+    whole vector was consumed without raising."""
+    trace = []
+    for loss in per_prompt_losses:
+        try:
+            state = monitor.update(float(loss))
+        except GuaranteeInvalidatedError as e:
+            trace.append({"step": e.state.step, "alpha_t": e.state.alpha_t, "raised": True})
+            return e.state.step, trace
+        trace.append({"step": state.step, "alpha_t": state.alpha_t, "raised": False})
+    return None, trace
+
+
+def test_drift_monitor_flags_broken_exchangeability(model_and_tokenizer):
+    """Phase 2 step 5: replay the same real multifieldqa_en -> hotpotqa shift the
+    broken-exchangeability control above already establishes through
+    `ACIDriftMonitor`, live-traffic-style (one prompt at a time), and confirm it
+    actually distinguishes the shift from ordinary per-prompt noise: it must not
+    raise on the in-distribution (calibration-consistent) replay, and must raise on
+    the shifted one.
+    """
+    model, tokenizer = model_and_tokenizer
+    source_losses, _ = compute_or_load_loss_matrix(
+        task_name="multifieldqa_en",
+        model=model,
+        tokenizer=tokenizer,
+        backend=H2OBackend(),
+        budget_grid=BUDGET_GRID,
+        n=N_PROMPTS,
+        max_doc_tokens=MAX_DOC_TOKENS,
+        require_full_context=True,
+    )
+    shifted_losses, _ = compute_or_load_loss_matrix(
+        task_name="hotpotqa",
+        model=model,
+        tokenizer=tokenizer,
+        backend=H2OBackend(),
+        budget_grid=BUDGET_GRID,
+        n=N_HOTPOTQA,
+        max_doc_tokens=HOTPOTQA_MAX_DOC_TOKENS,
+        require_full_context=False,
+    )
+
+    alpha = 0.80
+    outcome = ConformalRiskControl().select(BUDGET_GRID, source_losses, alpha)
+    assert not outcome.fell_back_to_max, "same genuine-compression guard as the control above"
+    budget_index = outcome.selected_index
+
+    # In-distribution replay: the calibration set's own per-prompt losses at the
+    # calibrated budget, fed live-traffic-style. Must not raise -- this is exactly
+    # the traffic the budget was calibrated to satisfy alpha on.
+    in_control_monitor = ACIDriftMonitor(target_alpha=alpha)
+    in_control_trip, in_control_trace = _replay(in_control_monitor, source_losses[:, budget_index])
+
+    # Shifted replay: a *fresh* monitor (representing "the monitor attached at deploy
+    # time, watching hotpotqa-shaped live traffic arrive at the multifieldqa_en-
+    # calibrated budget"), fed hotpotqa's real per-prompt losses at the same budget.
+    shifted_monitor = ACIDriftMonitor(target_alpha=alpha)
+    shifted_trip, shifted_trace = _replay(shifted_monitor, shifted_losses[:, budget_index])
+
+    # Reference point: the first round after which the naive cumulative mean loss
+    # exceeds alpha and does not dip back below it again for the rest of the replay
+    # -- i.e. the earliest point raw data alone makes the drift "visible", without
+    # any smoothing. Computed for comparison/reporting only, not asserted against the
+    # monitor's own trip step (see docs/negative_controls.md for why: the same
+    # statistic is also transiently above alpha for the first 24 rounds of the
+    # in-control replay, from small-sample noise alone, so "as early as the naive
+    # statistic" is not a bar a non-false-alarming monitor can clear here).
+    shifted = np.asarray(shifted_losses[:, budget_index], dtype=float)
+    cum_mean = np.cumsum(shifted) / np.arange(1, len(shifted) + 1)
+    naive_visible_step = next(
+        (i + 1 for i in range(len(cum_mean)) if np.all(cum_mean[i:] > alpha)), None
+    )
+
+    REPORT_PATH.parent.mkdir(exist_ok=True)
+    existing = json.loads(REPORT_PATH.read_text()) if REPORT_PATH.exists() else {}
+    existing["drift_monitor"] = {
+        "calibrated_on": "multifieldqa_en",
+        "tested_on": "hotpotqa",
+        "alpha": alpha,
+        "calibrated_budget": outcome.selected_budget,
+        "gamma": shifted_monitor.gamma,
+        "drift_margin": shifted_monitor.drift_margin,
+        "in_control_replay": {
+            "n": int(source_losses.shape[0]),
+            "raised": in_control_trip is not None,
+            "trip_step": in_control_trip,
+        },
+        "shifted_replay": {
+            "n": int(shifted_losses.shape[0]),
+            "raised": shifted_trip is not None,
+            "trip_step": shifted_trip,
+        },
+        "naive_cumulative_mean_durably_exceeds_alpha_at_step": naive_visible_step,
+    }
+    REPORT_PATH.write_text(json.dumps(existing, indent=2))
+
+    assert in_control_trip is None, (
+        "the monitor must not flag the calibration-consistent (in-distribution) "
+        "replay -- if this raises, the monitor is too trigger-happy to be useful"
+    )
+    assert shifted_trip is not None, (
+        "the monitor must flag the real, measured multifieldqa_en -> hotpotqa shift "
+        "within the replayed stream -- if this doesn't raise, it isn't detecting a "
+        "distribution shift this project already knows breaks the guarantee"
+    )
+    assert shifted_trip < shifted_losses.shape[0], "must fire before the stream is exhausted"

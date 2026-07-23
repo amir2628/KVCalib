@@ -180,13 +180,16 @@ for the full per-backend repeat-split tables and discussion.
 
 ## Negative controls
 
-Both are mandatory (Sec. 7.2 of the project brief), run on real model output, and
-detailed in [`docs/negative_controls.md`](docs/negative_controls.md):
+All three are run on real model output and detailed in
+[`docs/negative_controls.md`](docs/negative_controls.md); the first two are mandatory
+per Sec. 7.2 of the project brief, the third is Phase 2's drift monitor validated
+against the same real distribution shift as the second:
 
 | control | result |
 |---|---|
 | Broken monotonicity (real per-prompt losses, budget assignment shuffled per prompt) | `MonotonicityViolationError` raised; calibration refused |
 | Broken exchangeability (calibrated on `multifieldqa_en` at alpha=0.80, tested on `hotpotqa`) | Calibrated budget **1024** (a genuine ~75% eviction, not a fallback); realized loss **0.867** on `hotpotqa` vs. target alpha=0.80 -- guarantee measurably broken, as expected |
+| Drift monitor (`monitor.aci.ACIDriftMonitor`, same shift replayed live-traffic-style) | Silent across all 39 in-control rounds; raised `GuaranteeInvalidatedError` at round 28 of 60 on the shifted replay |
 
 The exchangeability control specifically calibrates at an alpha that selects a
 genuinely compressed budget (see `docs/negative_controls.md` for why alpha=0.10,
