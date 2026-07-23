@@ -26,9 +26,16 @@ against a real distribution shift (see [Negative controls](#negative-controls)).
 Phase 3 complete: `MondrianRiskControl` adds group-conditional (Mondrian-style)
 calibration, analysis/reporting only for now, validated on real data at both a
 genuine budget tightening and a genuine calibration-data cost (see
-[Group-conditional coverage](#group-conditional-coverage)). See
-[`KVCALIB_PROJECT_SPEC.md`](KVCALIB_PROJECT_SPEC.md) for Phase 4 scope (monitoring
-integrations, packaging polish, streaming recalibration).
+[Group-conditional coverage](#group-conditional-coverage)). Phase 4 complete:
+`kvcalib.telemetry.otel_export` adds opt-in OpenTelemetry span/event export (see
+[Install](#install)); `kvcalib.monitor.streaming.StreamingCalibrator` adds
+windowed recalibration triggered by the existing drift monitor, not a new online
+calibration algorithm; score-threshold eviction knobs were considered and scoped
+out (all four backends and `kvpress`'s shared scoring base are rank-based, with
+no score-cutoff quantity to expose); packaging polish and a PyPI Trusted
+Publishing release workflow round out the phase. See
+[`KVCALIB_PROJECT_SPEC.md`](KVCALIB_PROJECT_SPEC.md) for full phase-by-phase
+detail and `CHANGELOG.md` for the versioned history.
 
 ## Install
 

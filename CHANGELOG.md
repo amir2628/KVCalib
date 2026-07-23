@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.4.0 (Phase 4)
+
+- `kvcalib.telemetry.otel_export`: OpenTelemetry export for calibration and
+  deployment-time decisions. `export_calibration_span` emits a `kvcalib.calibrate`
+  span (plus one `kvcalib.group_result` child span per group for
+  `MondrianRiskControl` results); `export_generation_event` attaches a
+  `kvcalib.generation` *event* to the caller's current span via `Span.add_event()`
+  rather than creating a new span, since a single audit-log record is a
+  point-in-time fact, not an operation being timed. Checked OTel's GenAI semantic
+  conventions first -- nothing there covers eviction budgets or guarantees
+  (`gen_ai.usage.cache_*` is provider-managed prompt caching, a different
+  mechanism from KV-cache eviction) -- so this defines a project-specific
+  `kvcalib.*` namespace instead. Both functions are opt-in and caller-driven, like
+  `persistence.audit_log.append_audit_record`; neither changes `Calibrator`'s
+  public API. New `otel` extra (API only; the host app supplies its own SDK).
+- `kvcalib.monitor.streaming.StreamingCalibrator`: windowed recalibration
+  triggered by the existing `ACIDriftMonitor`, over a fixed-size sliding window of
+  freshly-labeled prompts. Not an online generalization of CRC itself -- that
+  would need the full per-budget loss curve on every live request, i.e. paying
+  full batch-calibration cost continuously instead of once. Four costs documented
+  directly in the module: no measurement-cost optimization (full re-measurement
+  every round, to avoid the correctness risk of silently splicing rows measured
+  under a since-changed configuration), requires an ongoing source of
+  freshly-labeled data, window size trades against the minimum-n floor the same
+  way a small Mondrian group does, and the windowing policy is a heuristic FIFO,
+  not Barber et al.'s weighted nonexchangeable machinery. `recalibrate_now()`
+  rebuilds the drift monitor fresh from the calibrator's current `alpha`/loss
+  bound every time, so a stale target can never silently persist across a
+  recalibration.
+- Score-threshold-based eviction knobs, considered and **scoped out, not
+  deferred**: all four backends and `kvpress`'s shared `ScorerPress` base were
+  checked directly, and the rank-based (top-N via `topk`) design used throughout
+  means there is no score-cutoff quantity anywhere in the mechanism to expose --
+  `n_kept` already *is* the token budget KVCalib already controls. Not a
+  `kvpress`/KVCalib gap; confirmation the existing token-budget abstraction was
+  already the right shape.
+- Packaging polish: fixed a stale package version (`0.1.0` despite `CHANGELOG.md`
+  already at 0.3.0) and incorrect `[project.urls]` (pointed at
+  `github.com/kvcalib/kvcalib` instead of the actual repo); updated
+  `docs/architecture.md`'s module layout, which had drifted since Phase 1 (missing
+  Phase 2's backends/loss and Phase 2/4's `monitor`/`telemetry` packages
+  entirely); replaced a hand-rolled example-only SnapKV backend in
+  `examples/cross_backend_comparison.py` with the real library one, now that it's
+  existed since Phase 2.
+- `.github/workflows/publish.yml`: PyPI Trusted Publishing (OIDC), triggered by
+  pushing a `v*.*.*` tag -- no API token stored or referenced anywhere. See
+  `CONTRIBUTING.md`'s release-process section, including where a manual-approval
+  gate now has to live (the `pypi` GitHub Environment's required-reviewers
+  setting) given there's no separate "draft a Release" pause to hook into.
+
 ## 0.3.0 (Phase 3)
 
 - `MondrianRiskControl` (`core/risk_control.py`): Mondrian-style group-conditional
