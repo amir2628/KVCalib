@@ -171,3 +171,42 @@ def compute_or_load_loss_matrix(
     losses = _score_records(records, budget_grid, loss_fn)
     cache_path.write_text(json.dumps({"budget_grid": list(budget_grid), "records": records}, indent=2))
     return losses, records
+
+
+def repeat_split_outcomes(
+    losses: np.ndarray,
+    budget_grid: list[int],
+    alpha: float,
+    n_splits: int,
+    calib_fraction: float,
+    seed: int,
+) -> list[dict[str, Any]]:
+    """Repeatedly resample calibration/held-out splits from one real, measured loss
+    matrix and run CRC on each split.
+
+    Returns one record per split with the selected budget, whether CRC fell back to
+    the largest grid budget, and the realized (held-out) empirical loss -- the shared
+    building block for both a single-backend repeat-split coverage table
+    (`test_known_task.py`'s per-alpha rows) and a cross-backend comparison at a fixed
+    alpha (`test_cross_backend.py`), so both read the same real, measured matrix the
+    same way and differ only in what they aggregate from it.
+    """
+    from kvcalib.core.risk_control import ConformalRiskControl
+
+    n = losses.shape[0]
+    n_calib = int(round(n * calib_fraction))
+    rng = np.random.default_rng(seed)
+    crc = ConformalRiskControl()
+    records = []
+    for _ in range(n_splits):
+        perm = rng.permutation(n)
+        calib_idx, test_idx = perm[:n_calib], perm[n_calib:]
+        outcome = crc.select(budget_grid, losses[calib_idx], alpha)
+        records.append(
+            {
+                "selected_budget": outcome.selected_budget,
+                "fell_back_to_max": outcome.fell_back_to_max,
+                "empirical_test_loss": float(losses[test_idx, outcome.selected_index].mean()),
+            }
+        )
+    return records

@@ -155,6 +155,29 @@ this table reports what a real 0.5B model on real hardware in this session actua
 does, which is the entire point of calibrating on your own workload rather than
 trusting someone else's benchmark number.
 
+### Cross-backend comparison
+
+The same repeat-split protocol (real generation, real eviction, 200 repeat-splits,
+70/30 calibration/test) extended to SnapKV and StreamingLLM: at alpha in
+{0.05, 0.10, 0.20}, all three backends fall back to the largest grid budget in every
+split, identically -- this model's own baseline exact-match floor on this task, not a
+backend difference. At alpha=0.80, the one target already known to clear that floor,
+the backends separate:
+
+| rank | backend | median selected budget | mean selected budget | fraction at max budget | mean realized loss |
+|---|---|---|---|---|---|
+| 1 | **SnapKV** | **256** | **349** | 1% | 0.743 |
+| 2 | H2O | 1024 | 1782 | 28% | 0.722 |
+| 3 | StreamingLLM | 4096 | 2606 | 51.5% | 0.684 |
+
+SnapKV achieves the smallest certified budget at alpha=0.80 by a wide margin --
+consistent with SnapKV's content-scored eviction outperforming both H2O's cumulative-
+attention scoring and StreamingLLM's purely positional sink+recency scheme on this
+single-document QA task (see the per-backend monotonicity reports for the underlying
+per-budget curves). See
+[`docs/coverage_validation/cross_backend_comparison.md`](docs/coverage_validation/cross_backend_comparison.md)
+for the full per-backend repeat-split tables and discussion.
+
 ## Negative controls
 
 Both are mandatory (Sec. 7.2 of the project brief), run on real model output, and
