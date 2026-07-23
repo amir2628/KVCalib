@@ -1,0 +1,990 @@
+{
+  "budget_grid": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    4096
+  ],
+  "losses": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "records": [
+    {
+      "reference": "In the 2013-2014 season.",
+      "generations": {
+        "32": "The club won the Armenian Premier League for the first time in 2008.",
+        "64": "The club won the Armenian Premier League for the first time in 2008.",
+        "128": "The club won the Armenian Premier League for the first time in 2018.",
+        "256": "The club won the Armenian Premier League for the first time in 2018.",
+        "512": "The club won the Armenian Premier League for the first time in 2007.",
+        "1024": "The club won the Armenian Premier League for the first time in 2013-14 season.",
+        "4096": "In 2013\u20132014, the club won the Armenian Premier League for the first time in"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "8e79ff617e6cfd373020194ce4cb84531a6aec6ab7e6cfc2"
+      }
+    },
+    {
+      "reference": "BERT, RoBERTa, ELECTRA, GPT-2, and XLM-RoBERTa.",
+      "generations": {
+        "32": "The models used for dialect identification were the CNN (Convolutional Neural Network) and the LSTM (Long Short-Term",
+        "64": "The models used for dialect identification were language-specific neural networks.",
+        "128": "The models used for dialect identification were language-specific models.",
+        "256": "The models used for dialect identification in this paper were XLM-RoBERTa.",
+        "512": "The models used for dialect identification in this paper were XLM-RoBERTa.",
+        "1024": "The models used for dialect identification were English models, Spanish BERT models, and Portuguese BERT models.",
+        "4096": "For dialect identification, the authors used XLM-RoBERTa as the base model, fine-tuned for the task"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "635ad5e3696e0d297f3ea8909d42975a5c1eb49a7f4a8466"
+      }
+    },
+    {
+      "reference": "They won their first game with a score of 15-3.",
+      "generations": {
+        "32": "The Buckeyes' record in their first game of the season was 0-0.",
+        "64": "The Buckeyes' record in their first game of the season was 0-0.",
+        "128": "The Buckeyes' record in their first game of the season was 0-0.",
+        "256": "The Buckeyes' record in their first game of the season was 0-0.",
+        "512": "The Buckeyes' record in their first game of the season was 0-0.",
+        "1024": "The Buckeyes' record in their first game of the season was 0-0.",
+        "4096": "The Buckeyes' record in their first game of the season was 1\u20130."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "ed61bdde19a3446389e989c06ab4209f464f9484d42dbd1c"
+      }
+    },
+    {
+      "reference": "KSTP switched to a sports radio format on February 15, 2010.",
+      "generations": {
+        "32": "KSTP switched to a sports radio format in 2008.",
+        "64": "KSTP switched to a sports radio format in 1925.",
+        "128": "KSTP switched to a sports radio format in 1970.",
+        "256": "KSTP switched to a sports radio format in 1980.",
+        "512": "KSTP switched to a sports radio format on March 9, 2011.",
+        "1024": "KSTP switched to a sports radio format on February 15, 2010.",
+        "4096": "KSTP switched to a sports radio format on February 15, 2010."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "235a5c99cd7fae9e2b410ad99c1b1fafea43799d3f1138a8"
+      }
+    },
+    {
+      "reference": "The first white settlement in McPherson County was Fuller's Ranch, established by Charles O. Fuller.",
+      "generations": {
+        "32": "The first white settlement in McPherson County was the village of \"The Village of the Five Hundred.\"",
+        "64": "The first white settlement in McPherson County was the village of \"Old Town.\"",
+        "128": "The first white settlement in McPherson County was the village of \"The Village of the Five Hundred.\"",
+        "256": "The first white settlement in McPherson County was the village of \"The Mill\" (now known as \"The Mill",
+        "512": "The first white settlement in McPherson County was the Mennonite settlement.",
+        "1024": "The first white settlement in McPherson County was Lindsborg.",
+        "4096": "The first white settlement in McPherson County was established by Charles O. Fuller in 1860."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "92bf77fcae3c753b768f1289eeb1e899fc8e75a14509a5f9"
+      }
+    },
+    {
+      "reference": "In 2009, Brooksley Born received the John F. Kennedy Profiles in Courage Award.",
+      "generations": {
+        "32": "In 2009, Brooksley Born received the Presidential Medal of Freedom, which is the highest civilian award in",
+        "64": "In 2009, Brooksley Born received the Presidential Medal of Freedom, which is the highest civilian award in",
+        "128": "In 2009, Brooksley Born received the 2009 Nobel Memorial Prize in Economic Sciences.",
+        "256": "In 2009, Brooksley Born received the \"Manhattan Award for Leadership in Women's Law\" from",
+        "512": "In 2009, Brooksley Born received the Profiles in Courage Award from the House Committee on Banking and Financial",
+        "1024": "In 2009, Brooksley Born was awarded the John F. Kennedy Profiles in Courage Award in recognition of",
+        "4096": "Brooksley Born received the John F. Kennedy Profiles in Courage Award in recognition of her political courage in sounding early warnings"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "c93a8eb62278ce7c575ba542b2bcd5e610fa15035906463c"
+      }
+    },
+    {
+      "reference": "Margaret Way wrote more than 120 novels.",
+      "generations": {
+        "32": "According to the information provided in the text, Margaret Way wrote 12 novels.",
+        "64": "According to the information provided, Margaret Way wrote 11 novels.",
+        "128": "According to the information provided, Margaret Way wrote 11 novels.",
+        "256": "According to the information provided, Margaret Way wrote 11 novels.",
+        "512": "According to the information provided, Margaret Way wrote 10 novels.",
+        "1024": "According to the information provided, Margaret Way wrote 11 novels.",
+        "4096": "Margaret Way wrote more than 120 novels."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "f01044ae4abc16064872421a7dc9b21c98dc2bb4f4b5351a"
+      }
+    },
+    {
+      "reference": "The paper was published on 7 March 2023.",
+      "generations": {
+        "32": "The paper was published in 2018.",
+        "64": "The paper was published in 2018.",
+        "128": "The paper was published in 2018.",
+        "256": "The paper was published in 2019.",
+        "512": "The paper was published in 2019.",
+        "1024": "The paper was published in 2019.",
+        "4096": "The paper was published on 7 March 2023."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "46b15f1200c46251053ec3dfa806dbdf515eb34053a5e0d1"
+      }
+    },
+    {
+      "reference": "It depends on the value of x, either 0 or (6x^2cos(x^2)+sin(x^2))/(3(x^2)^(1/3)).",
+      "generations": {
+        "32": "The correct expression for the derivative of the function is:\n\n\\[ y' = 2x + 3 \\]\n\nThis",
+        "64": "The correct expression for the derivative of the function is:\n\n\\[ f'(x) = 2x + 3 \\",
+        "128": "The correct expression for the derivative of the function is:\n\n\\[ y' = \\frac{1}{x^2}",
+        "256": "The correct expression for the derivative of the function is:\n\n\\[ y' = \\frac{d}{dx} \\left",
+        "512": "The correct expression for the derivative of the function is:\n\n\\[ f'(x) = \\frac{1}{3}",
+        "1024": "The correct expression for the derivative of the function is:\n\n\\[ g'(x) = \\frac{\\cos(x^2",
+        "4096": "The correct expression for the derivative of the function is:\n\n\\[\nf'(x) = \\frac{6x^"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "101225d103936ad083c5da47c3dce73ce569b62cbaa093bd"
+      }
+    },
+    {
+      "reference": "It is well described by the Gaussian theory.",
+      "generations": {
+        "32": "The dynamical behavior of the anisotropic order parameter following a quench to the critical point is described by the following",
+        "64": "The dynamical behavior of the anisotropic order parameter following a quench to the critical point is described by the following",
+        "128": "The dynamical behavior of the anisotropic order parameter following a quench to the critical point is characterized by a phase",
+        "256": "The dynamical behavior of the anisotropic order parameter following a quench to the critical point is characterized by a sum",
+        "512": "The dynamical behavior of the anisotropic order parameter following a quench to the critical point is characterized by a sum",
+        "1024": "The dynamical behavior of the anisotropic order parameter following a quench to the critical point is described by the scaling",
+        "4096": "The dynamical behavior of the anisotropic order parameter $m$ following a quench to the critical point is well"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "322b4b2b074049aac101086797d655a21671ef5a9f366353"
+      }
+    },
+    {
+      "reference": "June 1, 1999.",
+      "generations": {
+        "32": "Born resigned as chairperson of the CFTC in 2018.",
+        "64": "Born resigned as chairperson of the CFTC in 2018.",
+        "128": "Born resigned as chairperson of the CFTC in 2011.",
+        "256": "Born resigned as chairperson of the CFTC in 2009.",
+        "512": "Born resigned as chairperson of the CFTC on October 15, 1998.",
+        "1024": "Born resigned on June 1, 1999.",
+        "4096": "Born resigned as chairperson of the CFTC on June 1, 1999."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "2d48bbc2bd6052c5e67824752a9296cbbc26351616cd6d7e"
+      }
+    },
+    {
+      "reference": "Infall rate is 2-5 times smaller and gas density is 2-5 times smaller.",
+      "generations": {
+        "32": "The infall rate and gas density in the magnetized model are significantly lower than in the non-magnetized model.",
+        "64": "The infall rate and gas density in the magnetized model are significantly higher than in the non-magnetized model.",
+        "128": "The infall rate and gas density in the magnetized model are lower than in non-magnetized accretion.",
+        "256": "The infall rate and gas density in the magnetized model are lower than in non-magnetized accretion.",
+        "512": "The infall rate and gas density in the magnetized model are lower than in non-magnetized accretion.",
+        "1024": "The infall rate in the magnetized model is 2-5 times smaller than in non-magnetized accret",
+        "4096": "The infall rate in the magnetized model is 2-5 times smaller than in non-magnetized accret"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "3074f07df75f95b421d8871cb9f6448e130ad7d948b137b8"
+      }
+    },
+    {
+      "reference": "Verifying other meta-information such as patient's gender, age, race, etc.",
+      "generations": {
+        "32": "The future direction mentioned in the conclusion is to continue developing and improving the system to enhance its accuracy and efficiency.",
+        "64": "The future direction mentioned in the conclusion is to continue developing and improving the system to enhance its accuracy and efficiency.",
+        "128": "The future direction mentioned in the conclusion is to improve the accuracy and efficiency of medical data analysis and decision-making processes.",
+        "256": "The future direction mentioned in the conclusion is to conduct research on the archive, which is a collaboration between the National Hospital Organization",
+        "512": "The future direction mentioned in the conclusion is to develop a robust and flexible research infrastructure to conduct a more large-scale cross-sectional",
+        "1024": "The future direction mentioned in the conclusion is to develop a robust and flexible research infrastructure to conduct a more large-scale cross-sectional",
+        "4096": "The future direction mentioned in the conclusion is to develop a robust and flexible research infrastructure to conduct a more large-scale cross-sectional"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "6caa98612cf0e2ddf58e1ba70daaf79a3ac616280fb48188"
+      }
+    },
+    {
+      "reference": "85.61%.",
+      "generations": {
+        "32": "The authors achieved a score of 85.5% for Track-2.",
+        "64": "The authors achieved a score of 0.98 for Track-2.",
+        "128": "The authors achieved a score of 0.988 for Track-2.",
+        "256": "The authors achieved a score of 98.5% for Track-2.",
+        "512": "The authors achieved a score of 95% for Track-2.",
+        "1024": "The authors achieved a score of 95% for Track-2.",
+        "4096": "The authors achieved a score of 85.61% for Track-2."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "c6d0de0391867185e00e945075301d33fc1c5c05d2a7d082"
+      }
+    },
+    {
+      "reference": "Other toxic products.",
+      "generations": {
+        "32": "The vaccines were trialed against the flu virus.",
+        "64": "The vaccines were trialed against the flu virus.",
+        "128": "The vaccines were trialed against the flu virus.",
+        "256": "The vaccines were trialed against the flu virus.",
+        "512": "The vaccines were trialed against viruses that were believed to be dangerous, but which were actually hiding in sick people.",
+        "1024": "The vaccines were trialed against bacteria and viruses, specifically:\n\n1. Bacteria: The vaccines were tested against Strept",
+        "4096": "The vaccines were trialed against genuine placebo."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "74334862b5d8e2a02deb3c24aa90d5339e443fbc412453b8"
+      }
+    },
+    {
+      "reference": "Weep Not, Child was first published in 1964.",
+      "generations": {
+        "32": "Weep Not, Child was first published in 1964.",
+        "64": "Weep Not, Child was first published in 1964.",
+        "128": "Weep Not, Child was first published in 1964.",
+        "256": "Weep Not, Child was first published in 1964.",
+        "512": "Weep Not, Child was first published in 1964.",
+        "1024": "Weep Not, Child was first published in 1964.",
+        "4096": "Weep Not, Child was first published in 1964 under the name James Ngugi."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "25ebcea4435f88495b4175446d1d7d6dacb1034a8f861ca5"
+      }
+    },
+    {
+      "reference": "Romance novels and women's fiction.",
+      "generations": {
+        "32": "Margaret Way wrote in the genre of romance.",
+        "64": "Margaret Way wrote in romantic fiction.",
+        "128": "Margaret Way wrote in romantic fiction.",
+        "256": "Margaret Way wrote in Australian romantic fiction.",
+        "512": "Margaret Way wrote in Australian romantic fiction.",
+        "1024": "Margaret Way wrote in romantic fiction.",
+        "4096": "Margaret Way wrote romance novels and women's fiction."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "fc1544761460f97af3a338bbf3e3c648c00ec27b8b297069"
+      }
+    },
+    {
+      "reference": "Jacob C. Landau.",
+      "generations": {
+        "32": "According to the information provided in the text, Brooksley Elizabeth's first husband was John H. H. (John H",
+        "64": "According to the information provided in the text, Brooksley Elizabeth's first husband was John H. H. (John H",
+        "128": "According to the information provided in the passage, Brooksley Elizabeth's first husband was named John.",
+        "256": "According to the information provided in the passage, Brooksley Elizabeth's first husband was named John.",
+        "512": "According to the information provided in the text, Brooksley Elizabeth's first husband was Alexander E. Bennett.",
+        "1024": "According to the passage, Brooksley Elizabeth's first husband was Alexander E. Bennett.",
+        "4096": "Brooksley Elizabeth's first husband was Jacob C. Landau."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "470018af720bc15decf8f7a9643250c9a6548c8efeb394cd"
+      }
+    },
+    {
+      "reference": "McPherson.",
+      "generations": {
+        "32": "The county seat of McPherson County is McPherson.",
+        "64": "The county seat of McPherson County is McPherson.",
+        "128": "The county seat of McPherson County is Wichita.",
+        "256": "The county seat of McPherson County is Wichita.",
+        "512": "The county seat of McPherson County is Salina.",
+        "1024": "The county seat of McPherson County is McPherson.",
+        "4096": "The county seat of McPherson County is McPherson."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "ce720011515773e6bd7b4b355c52a7215ad2920f18a1ec14"
+      }
+    },
+    {
+      "reference": "Del Bigtree and his team at ICAN.",
+      "generations": {
+        "32": "The 88-page letter to the HHS regarding vaccine safety was compiled by Dr. Anthony Fauci.",
+        "64": "The 88-page letter to the HHS regarding vaccine safety was compiled by Dr. Anthony Fauci.",
+        "128": "The 88-page letter to the HHS regarding vaccine safety was compiled by Dr. Anthony Fauci.",
+        "256": "The 88-page letter to the HHS regarding vaccine safety was compiled by Dr. Anthony Fauci.",
+        "512": "The 88-page letter to the HHS regarding vaccine safety was compiled by Dr. Anthony Fauci.",
+        "1024": "The 88-page letter to the HHS regarding vaccine safety was compiled by Colin Campbell.",
+        "4096": "The 88-page letter to the HHS regarding vaccine safety was compiled by Del Bigtree and his team at IC"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "751053416f74a11311a13e801634fff8fd48649d3921b368"
+      }
+    },
+    {
+      "reference": "The best performing model for the Spanish language in Track-1 was Spanish BERT.",
+      "generations": {
+        "32": "The best performing model for the Spanish language in Track-1 was the model named \"SpanishModel\".",
+        "64": "The best performing model for the Spanish language in Track-1 was the model trained on the Spanish dataset.",
+        "128": "The best performing model for the Spanish language in Track-1 was the model trained on the Spanish dataset.",
+        "256": "The best performing model for the Spanish language in Track-1 was XLM-RoBERTa.",
+        "512": "The best performing model for the Spanish language in Track-1 was the Spanish model.",
+        "1024": "The best performing model for the Spanish language in Track-1 was the Spanish BERT model, which performed the best on",
+        "4096": "The best performing model for the Spanish language in Track-1 was BERT."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "fe952dfd723c9b88f1ed4665679b7a13987729fa1c37b0e3"
+      }
+    },
+    {
+      "reference": "VC-10 Squadron.",
+      "generations": {
+        "32": "During the initial landings of Marines on Saipan, Goodwin commanded the 1st Marine Division's 1",
+        "64": "During the initial landings of Marines on Saipan, Goodwin commanded the 1st Marine Division's 1",
+        "128": "During the initial landings of Marines on Saipan, Goodwin commanded the 1st Marine Division's 1",
+        "256": "During the initial landings of Marines on Saipan, Goodwin commanded the 1st Marine Division's 1",
+        "512": "During the initial landings of Marines on Saipan, Goodwin commanded the 1st Marine Division's 1",
+        "1024": "During the initial landings of Marines on Saipan, Goodwin commanded the 1st Marine Division.",
+        "4096": "During the initial landings of Marines on Saipan, Goodwin commanded the Observation Squadron 1."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "f084724966601afea0017630eeee76cf0b65099356667bc2"
+      }
+    },
+    {
+      "reference": "FC Banants.",
+      "generations": {
+        "32": "Before being officially renamed FC Urartu, the club was known as FC Barcelona.",
+        "64": "Before being officially renamed FC Urartu, the club was known as \"Bolivia\" (Bolivia).",
+        "128": "Before being officially renamed FC Urartu, the club was known as \"Bolivia\"",
+        "256": "Before being officially renamed FC Urartu, the club was known as \"Bolshaya Urartu\" (",
+        "512": "Before being officially renamed FC Urartu, the club was known as Urartu.",
+        "1024": "Before being officially renamed FC Urartu, the club was known as Urartu.",
+        "4096": "FC Banants"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "c4f2dfb06f56a185067d2f147c4d846aa0b895f1968eda12"
+      }
+    },
+    {
+      "reference": "The club's headquarters are located on Jivani Street 2 of the Malatia-Sebastia District, Yerevan.",
+      "generations": {
+        "32": "The club's headquarters is located in the city of New York, New York.",
+        "64": "The club's headquarters is located in the city of London, England.",
+        "128": "The club's headquarters is located in the city of New York, New York.",
+        "256": "The club's headquarters is located in the city of New York, New York.",
+        "512": "The club's headquarters is located in the city of Tbilisi, Georgia.",
+        "1024": "The club's headquarters is located in the Malatia-Sebastia District of Yerevan.",
+        "4096": "The club's headquarters are located on Jivani Street 2 of the Malatia-Sebastia District, Y"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "d5422b0fdbed42c0f1d2213edb6c7637802452e4ca7287eb"
+      }
+    },
+    {
+      "reference": "By using a propagator in the latent space.",
+      "generations": {
+        "32": "The framework captures the reduced-order dynamics through a combination of techniques such as model reduction and adaptive control. Specifically, it employs",
+        "64": "The framework captures the reduced-order dynamics through a combination of techniques. It uses a method called \"stochastic collocation\"",
+        "128": "The framework captures the reduced-order dynamics through a combination of techniques. It uses a method called \"stochastic collocation\"",
+        "256": "The framework captures the reduced-order dynamics by using a combination of techniques. It employs a neural network to learn the dynamics of",
+        "512": "The framework captures the reduced-order dynamics by approximating the posterior distribution of the state variables using a mixture of the prior distribution",
+        "1024": "The framework captures the reduced-order dynamics by inferring the latent variables \\( z_0:T \\) and all model parameters",
+        "4096": "The framework captures the reduced-order dynamics by using a propagator in the latent space to capture the reduced-order dynamics of the"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "47b9dbb6d85243ffdaf6d95e842986b30d49d95913f21b6a"
+      }
+    },
+    {
+      "reference": "Vice Admiral.",
+      "generations": {
+        "32": "According to the information provided in the passage, Hugh H. Goodwin's rank in the United States Navy was that of",
+        "64": "According to the information provided in the passage, Hugh H. Goodwin's rank in the United States Navy was that of",
+        "128": "According to the information provided in the passage, Hugh H. Goodwin's rank in the United States Navy was that of",
+        "256": "According to the information provided, Hugh H. Goodwin's rank in the United States Navy was Vice Admiral.",
+        "512": "According to the information provided, Hugh H. Goodwin's rank in the United States Navy was Vice Admiral.",
+        "1024": "According to the information provided, Hugh H. Goodwin's rank in the United States Navy was Vice Admiral.",
+        "4096": "Hugh H. Goodwin's rank in the United States Navy was Vice Admiral."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "e02f6a69d7b2a96a3aa6cd84a9189c2d552f6fb089f216e1"
+      }
+    },
+    {
+      "reference": "Goodwin became a Naval aviator in January 1929.",
+      "generations": {
+        "32": "According to the information provided in the passage, Goodwin became a Naval aviator in 1942.",
+        "64": "According to the information provided in the passage, Goodwin became a Naval aviator in 1941.",
+        "128": "According to the information provided in the passage, Vice Admiral Hugh H. Goodwin became a Naval Aviator in 1",
+        "256": "According to the information provided in the passage, Vice admiral Hugh H. Goodwin became a Naval aviator in ",
+        "512": "According to the information provided in the passage, Vice admiral Hugh H. Goodwin became a Naval aviator in ",
+        "1024": "According to the information provided in the passage, Vice admiral Hugh H. Goodwin became a Naval aviator in ",
+        "4096": "Goodwin became a Naval aviator in 1928."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "0e2b2bc81542b95fb86a7fe76cf11c52316937c9aac9123e"
+      }
+    },
+    {
+      "reference": "Margaret Way was born in Brisbane and died in Cleveland, Queensland, Australia.",
+      "generations": {
+        "32": "Margaret Way was born in New York City and died in Los Angeles.",
+        "64": "Margaret Way was born in New Zealand and died in Australia.",
+        "128": "Margaret Way was born in New Zealand and died in Australia.",
+        "256": "Margaret Way was born in New Zealand and died in Australia.",
+        "512": "Margaret Way was born in Sydney, Australia, and died in Melbourne, Australia.",
+        "1024": "Margaret Way was born in Sydney, Australia, and died in Melbourne, Australia.",
+        "4096": "Margaret Way was born in Brisbane, Queensland, Australia, and died in Cleveland, Queensland, Australia."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "934162f30867844eb8d74c9d62c1e2aba3fca790b5b1d53e"
+      }
+    },
+    {
+      "reference": "Four.",
+      "generations": {
+        "32": "According to the information provided in the text, Njoroge has 3 brothers.",
+        "64": "According to the information provided in the text, Njoroge has 3 brothers.",
+        "128": "Njoroge has 3 brothers.",
+        "256": "According to the passage, Njoroge has 3 brothers.",
+        "512": "According to the passage, Njoroge has three brothers: Jacobo, Mwihaki, and Peter.",
+        "1024": "According to the passage, Njoroge has four brothers: Boro, Kamau, Kori, and M",
+        "4096": "Njoroge has four brothers: Boro, Kamau, Kori, and Mwangi."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "69e69439e349a539ca4cff96ae35aa8499ca61886801d488"
+      }
+    },
+    {
+      "reference": "After attacking Jacobo at a workers' strike, Ngotho loses his job and Njoroge's family is forced to move.",
+      "generations": {
+        "32": "After attacking Jacobo at a workers' strike, Ngotho is arrested and taken to the police station.",
+        "64": "After he attacks Jacobo at a workers' strike, Ngotho is arrested and taken to the police station.",
+        "128": "After attacking Jacobo at a workers' strike, Ngotho is arrested and taken to prison.",
+        "256": "After he attacks Jacobo at a workers' strike, Ngotho is arrested and taken to prison.",
+        "512": "After he attacks Jacobo at a workers' strike, Ngotho is arrested and sentenced to death.",
+        "1024": "After attacking Jacobo at a workers' strike, Ngotho is fired and the family is forced to move to another",
+        "4096": "After he attacks Jacobo at a workers' strike, Ngotho is ambivalent about participating in the strike because he"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "0ecdb8439f1360140995c6f5f6cc99c38cebb9216d1395e4"
+      }
+    },
+    {
+      "reference": "Margaret Way started self-publishing her books as e-books in 2013.",
+      "generations": {
+        "32": "According to the information provided, Margaret Way started self-publishing her books as e-books in 2018.",
+        "64": "According to the information provided, Margaret Way started self-publishing her books as e-books in 2015.",
+        "128": "According to the information provided, Margaret Way started self-publishing her books as e-books in 2010.",
+        "256": "According to the information provided, Margaret Way started self-publishing her books as e-books in 2010.",
+        "512": "According to the information provided, Margaret Way started self-publishing her books as e-books in 2006.",
+        "1024": "Margaret Way started self-publishing her books as e-books in 2006.",
+        "4096": "Margaret Way started self-publishing her books as e-books in 2013."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "f20114170ce5bb518f17950edb4ef828d980bba0bba01077"
+      }
+    },
+    {
+      "reference": "Long Term Capital Management (LTCM).",
+      "generations": {
+        "32": "The hedge fund's collapse in 1998 highlighted the need for regulation of derivatives when it collapsed, as it",
+        "64": "The hedge fund's collapse in 1998 highlighted the need for regulation of derivatives when it collapsed, as it",
+        "128": "The hedge fund's collapse in 1998 highlighted the need for regulation of derivatives when it collapsed, as it",
+        "256": "The hedge fund's collapse in 1998 highlighted the need for regulation of derivatives when it was revealed that the",
+        "512": "The hedge fund's collapse in 1998 highlighted the need for regulation of derivatives due to the significant losses and",
+        "1024": "The hedge fund's collapse in 1998 highlighted the need for regulation of derivatives when Lehman Brothers' failure",
+        "4096": "The hedge fund called Long Term Capital Management (LTCM) collapsed in 1998, highlighting the need"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "a013f691a7063527fa4e7a4b357081c76656af3cd402a27a"
+      }
+    },
+    {
+      "reference": "Four years.",
+      "generations": {
+        "32": "KSTP-FM 102.1 has been on the air for 10 years.",
+        "64": "KSTP-FM 102.1 has been on the air for 10 years.",
+        "128": "KSTP-FM 102.1 has been on the air for 20 years.",
+        "256": "KSTP-FM 102.1 has been on the air for 5 years.",
+        "512": "KSTP-FM 102.1 has been on the air for 5 years.",
+        "1024": "KSTP-FM 102.1 has been on the air since April 12, 2",
+        "4096": "KSTP-FM 102.1 has been on the air for 4 years."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "622b577978afc1346c315f98a18678c8e6d5ccbf82511f74"
+      }
+    },
+    {
+      "reference": "McPherson County is located in the U.S. state of Kansas.",
+      "generations": {
+        "32": "McPherson County is located in the state of Kansas.",
+        "64": "McPherson County is located in the state of Kansas.",
+        "128": "McPherson County is located in the state of Kansas.",
+        "256": "McPherson County is located in the state of Kansas.",
+        "512": "McPherson County is located in the state of Kansas.",
+        "1024": "McPherson County is located in the state of Kansas.",
+        "4096": "McPherson County is located in the U.S. state of Kansas."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "71902c8027dca26b265f12709ec21224b5abe8b9ef5750fd"
+      }
+    },
+    {
+      "reference": "Unknown.",
+      "generations": {
+        "32": "Yes, there is evidence of heaven and hell mentioned in the text.",
+        "64": "Yes, there is evidence of heaven and hell mentioned in the text.",
+        "128": "Yes, there is evidence of heaven and hell mentioned in the text. Heaven is described as a place of eternal bliss,",
+        "256": "Yes, there is evidence of heaven and hell in the text. The passage mentions \"heaven\" and \"hell\"",
+        "512": "Yes, there is evidence of heaven and hell in the text. The passage mentions \"heaven\" and \"hell\"",
+        "1024": "Yes, there is evidence of heaven and hell in the text. The passage mentions \"Heaven\" and \"Hell\"",
+        "4096": "Yes, there is evidence of heaven and hell. The text mentions that God knows the outcome of everything and everyone He has"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "b41aef2d0475f46a78a3168c6c8a614170975f82507cf2e4"
+      }
+    },
+    {
+      "reference": "McPherson County was established as a county in 1867.",
+      "generations": {
+        "32": "McPherson County was established as a county in 1867.",
+        "64": "McPherson County was established as a county in 1867.",
+        "128": "McPherson County was established as a county in 1867.",
+        "256": "McPherson County was established as a county in 1867.",
+        "512": "McPherson County was established as a county in 1867.",
+        "1024": "McPherson County was established as a county in 1869.",
+        "4096": "McPherson County was established as a county in 1865."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "4c9131da4fb2a9dbc8dadce39d20bdc302a092b5740c414a"
+      }
+    },
+    {
+      "reference": "30,223.",
+      "generations": {
+        "32": "According to the 2020 census, the population of McPherson County was 103,4",
+        "64": "According to the 2020 census, the population of McPherson County was 103,4",
+        "128": "According to the 2020 census, the population of McPherson County was 103,4",
+        "256": "According to the 2020 census, the population of McPherson County was 103,4",
+        "512": "According to the 2020 census, the population of McPherson County was 103,4",
+        "1024": "According to the 2020 census, the population of McPherson County was 11,44",
+        "4096": "According to the 2020 census, the population of McPherson County was 30,22"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "420ce59c7a0c084e938dd69dfacf59f61ac3ebbd237780c8"
+      }
+    },
+    {
+      "reference": "O(t, L_{\\parallel}; S_\\Delta) = L_{\\parallel}^{-\\beta/[\\nu(1+\\Delta)]} \\tilde f_O(t/L_{\\parallel}^{z/(1+\\Delta)}; S_\\Delta).",
+      "generations": {
+        "32": "The scaling form for the alternative order parameter O is given by the equation:\n\n\\[ O \\propto \\frac{1",
+        "64": "The scaling form for the alternative order parameter O is given by the equation:\n\n\\[ O \\propto \\frac{1",
+        "128": "The scaling form for the alternative order parameter O is given by the integral:\n\n\\[ O = \\int_{-\\infty",
+        "256": "The scaling form for the alternative order parameter O is given by the integral:\n\n\\[ O = \\int_{-\\infty",
+        "512": "The scaling form for the alternative order parameter O is given by:\n\n\\[ O = \\frac{1}{2} \\",
+        "1024": "The scaling form for the alternative order parameter O is given by:\n\n\\[ O \\sim t^{1/8} L",
+        "4096": "The scaling form for the alternative order parameter O is given by:\n\n\\[ O(t, L_{\\parallel}; S_\\"
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "22034e095a602824678c4028e6f605919ce520270dc06089"
+      }
+    },
+    {
+      "reference": "South West Ultras fan club.",
+      "generations": {
+        "32": "The most active fan club is the \"Urartu.\"",
+        "64": "The most active fan club is the \"Urartu\" fan club.",
+        "128": "The most active fan club is the \"Urartu\" fan club.",
+        "256": "The most active fan club is the \"Urartu\" fan club.",
+        "512": "The most active fan club is the Urartu fan club.",
+        "1024": "The most active fan club is the South West Ultras fan club.",
+        "4096": "The most active fan club is the South West Ultras fan club."
+      },
+      "metadata": {
+        "task": "multifieldqa_en",
+        "id": "c29e95ab6195406aceecf3874186150cb1b8b26db5bcd0e4"
+      }
+    }
+  ]
+}

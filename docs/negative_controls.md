@@ -1,9 +1,9 @@
 # Negative controls
 
-Both of these are run on real model output in
+All three are run on real model output in
 `tests/coverage_validation/test_negative_controls.py` (`pytest tests/coverage_validation -m gpu`),
 not simulated -- see `examples/negative_control_demo.py` for a fast, synthetic
-walkthrough of the same control flow without GPU cost.
+walkthrough of the first two without GPU cost.
 
 ## Broken monotonicity
 
@@ -70,3 +70,98 @@ represents real, non-trivial compression, not just "no eviction happened to be
 safe" -- provides no guarantee on a different one. This is exactly the failure mode
 `docs/understanding_the_guarantee.md` describes, and exactly why Phase 2's drift
 monitor exists: nothing in Phase 1 detects this at serve time on its own.
+
+## Drift monitor (ACI)
+
+Phase 2's drift monitor (`kvcalib.monitor.aci.ACIDriftMonitor`, Gibbs & Candès,
+arXiv:2106.00170) exists precisely to catch the broken-exchangeability failure above
+*at serve time*, from live traffic alone, without needing a held-out shifted dataset
+prepared in advance. This control replays that same real
+multifieldqa_en -> hotpotqa shift through the monitor, live-traffic-style (one
+prompt's realized loss fed in at a time, in the real sampled order), and checks it
+actually fires.
+
+**Mechanism**: ACI tracks `alpha_t` online via `alpha_{t+1} = alpha_t + gamma * (alpha
+- err_t)`, where `err_t` is each round's realized loss (normalized to [0, 1]) under
+the fixed calibrated budget. `alpha_t` drifts down when realized risk runs above the
+calibrated target and up when it runs below; `ACIDriftMonitor.update()` raises
+`GuaranteeInvalidatedError` once `alpha_t` falls `drift_margin` below the calibrated
+`target_alpha`, and keeps raising on every subsequent call until `.reset()` is
+called explicitly (no silent self-healing just because `alpha_t` recovers). See
+`src/kvcalib/monitor/aci.py` for the full derivation and parameter rationale.
+
+**Setup**: same calibration as the broken-exchangeability control above --
+`multifieldqa_en`, alpha=0.80, calibrated budget 1024 (a genuine, non-fallback
+selection). Two independent replays, each a fresh `ACIDriftMonitor(target_alpha=0.80)`
+with the default `gamma=0.1`, `drift_margin=0.25`:
+
+- **In-control**: the same 39 `multifieldqa_en` calibration prompts' own real
+  per-prompt losses at budget=1024, fed one at a time -- this is exactly the traffic
+  the budget was calibrated to satisfy alpha on, so the monitor must *not* raise.
+- **Shifted**: the 60 real `hotpotqa` prompts' per-prompt losses at the same
+  budget=1024, fed one at a time -- this is the same shift the control above already
+  showed breaks the guarantee (realized mean loss 0.867 > alpha=0.80), now presented
+  as a live stream instead of a single aggregate number.
+
+**Result**:
+
+| | value |
+|---|---|
+| In-control replay (n=39) | did not raise, across all 39 rounds |
+| Shifted replay (n=60) | raised `GuaranteeInvalidatedError` at round **28** of 60 |
+
+**A naive alternative was checked and rejected**: the simplest possible online drift
+signal -- flag as soon as the raw cumulative mean loss exceeds alpha -- durably
+exceeds 0.80 by round 6 of the shifted replay (and never dips back below it
+afterward), which looks like much faster detection. But run against the *in-control*
+replay, that same naive statistic is **also** above 0.80 for rounds 1 through 24,
+purely from small-sample noise (the first 10 of the 39 real in-control losses happen,
+by chance, to all be misses) -- i.e. a naive running-mean trigger would have falsely
+flagged 24 rounds of perfectly legitimate, calibration-consistent traffic before ever
+seeing a single shifted prompt. Because both streams look statistically
+indistinguishable that early by chance, no monitor that refuses to false-flag the
+in-control replay can also fire by round 6 here -- "as early as raw data looks bad" and
+"never false-flags legitimate traffic" are not simultaneously achievable at this
+sample size and effect size. ACI's step-size-damped recursion is what buys the
+no-false-flag property (confirmed above, across the full 39-round in-control replay),
+at the cost of taking until round 28 -- under half of the 60-round shifted stream --
+to accumulate enough evidence to flag confidently. See
+`tests/coverage_validation/test_negative_controls.py::test_drift_monitor_flags_broken_exchangeability`
+for the exact replay and `tests/coverage_validation/_cache/negative_controls_report.json`'s
+`drift_monitor` key for the raw numbers (including the naive-statistic comparison
+point) behind this table.
+
+**Conclusion**: the monitor distinguishes the real, measured distribution shift from
+ordinary per-prompt noise correctly in both directions -- silent on legitimate
+traffic, and firing well before the shifted stream is exhausted -- which is the
+property that actually matters for a serve-time monitor (a monitor that also fires on
+in-control traffic is not useful regardless of how fast it reacts to real drift).
+Firing earlier than round 28 was investigated and found to trade directly against
+false-flagging legitimate traffic at this sample size, not a tuning oversight left on
+the table.
+
+**Known limitations.** `gamma=0.1` and `drift_margin=0.25` are empirically tuned and
+validated against exactly **one** real replay, at exactly **one** calibrated alpha
+(0.80) -- not derived from a formal false-alarm-rate guarantee the way CRC's own
+`lambda_hat` selection is (Sec. 4.3; Angelopoulos et al.'s finite-sample bound holds
+for *any* n given exchangeability, with no tuning knob to get wrong). This is the
+same precise-guarantee-vs-heuristic distinction already drawn between H2O's own
+submodular approximation-ratio guarantee and KVCalib's downstream accuracy-loss
+guarantee (`docs/architecture.md`) -- the monitor deserves the same honesty, not a
+weaker standard just because it's newer. Concretely, not yet checked:
+
+- **Other target alphas.** A much smaller or larger alpha changes both how close
+  in-control traffic naturally sits to the flagging floor and how much room `err_t`
+  has to swing before `alpha_t` moves meaningfully -- `gamma`/`drift_margin` chosen
+  well at alpha=0.80 are not guaranteed to have the same false-flag margin at, say,
+  alpha=0.05 or alpha=0.95 without re-checking.
+- **Other shift shapes.** This replay is a single abrupt regime change
+  (`multifieldqa_en` throughout, then `hotpotqa` throughout) -- the easiest kind of
+  shift to eventually detect, since every post-shift round carries the same signal.
+  Gradual drift (a slowly worsening mix of the two distributions) or an intermittent/
+  bursty shift would very plausibly need different `gamma`/`drift_margin` values to
+  catch reliably without false-flagging, and this has not been tried.
+
+Treat these defaults as a validated starting point for this project's own
+calibration regime, not a general-purpose setting proven safe across alphas or shift
+shapes.
