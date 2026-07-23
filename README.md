@@ -23,8 +23,12 @@ real data (see
 [`docs/monotonicity_reports/h2o_metric_degradation.md`](docs/monotonicity_reports/h2o_metric_degradation.md)).
 An ACI-based drift monitor (`kvcalib.monitor.aci`) is implemented and validated
 against a real distribution shift (see [Negative controls](#negative-controls)).
-See [`KVCALIB_PROJECT_SPEC.md`](KVCALIB_PROJECT_SPEC.md) for Phase 3/4 scope
-(group-conditional coverage, monitoring integrations, streaming recalibration).
+Phase 3 complete: `MondrianRiskControl` adds group-conditional (Mondrian-style)
+calibration, analysis/reporting only for now, validated on real data at both a
+genuine budget tightening and a genuine calibration-data cost (see
+[Group-conditional coverage](#group-conditional-coverage)). See
+[`KVCALIB_PROJECT_SPEC.md`](KVCALIB_PROJECT_SPEC.md) for Phase 4 scope (monitoring
+integrations, packaging polish, streaming recalibration).
 
 ## Install
 
@@ -187,6 +191,23 @@ single-document QA task (see the per-backend monotonicity reports for the underl
 per-budget curves). See
 [`docs/coverage_validation/cross_backend_comparison.md`](docs/coverage_validation/cross_backend_comparison.md)
 for the full per-backend repeat-split tables and discussion.
+
+### Group-conditional coverage
+
+`MondrianRiskControl` (Phase 3) calibrates a separate budget per group instead of
+one pooled budget -- see
+[`docs/group_conditional_risk_control.md`](docs/group_conditional_risk_control.md)
+for what this does and doesn't change (analysis/reporting only: it does not change
+what `risk_controlled_cache()` serves). Validated on the same real H2O +
+`multifieldqa_en` matrix, grouped by context-length bucket ("short"/"long", split
+at the median): at alpha=0.80, the pooled budget (1782 tokens) is the wrong number
+for either group -- short-context prompts only need **1508** (15% less), long-context
+prompts need **2171** (22% more). At alpha=0.05, this dataset shows the real cost:
+`n_min=20` exceeds the entire 17-member "long" group before any split is even
+drawn, a structural floor, not unlucky sampling, so that group correctly falls back
+to the pooled guarantee instead of fabricating one. See
+[`docs/coverage_validation/group_conditional_coverage.md`](docs/coverage_validation/group_conditional_coverage.md)
+for the full repeat-split table and discussion.
 
 ## Negative controls
 

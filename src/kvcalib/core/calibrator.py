@@ -9,12 +9,19 @@ from typing import Any
 import numpy as np
 
 from kvcalib.backends.base import Backend
-from kvcalib.core.result import CalibrationResult, RiskCurvePoint, render_guarantee
+from kvcalib.core.result import (
+    CalibrationResult,
+    GroupCalibrationResult,
+    RiskCurvePoint,
+    render_group_guarantee,
+    render_guarantee,
+)
 from kvcalib.core.risk_control import ConformalRiskControl, RiskControlMethod
 from kvcalib.core.types import CalibrationPrompt
 from kvcalib.core.validation import (
     MonotonicityViolationError,
     check_minimum_calibration_size,
+    minimum_calibration_size,
     monotonicity_check,
 )
 from kvcalib.losses.exact_match import ExactMatchLoss
@@ -34,17 +41,21 @@ class Calibrator:
         self,
         alpha: float,
         backend: Backend,
-        method: str = "crc",
+        method: str | RiskControlMethod = "crc",
         loss: Any = None,
         monotonicity_tolerance: float = 1e-9,
     ):
-        if method not in _METHODS:
-            raise ValueError(f"Unknown risk control method {method!r}; expected one of {list(_METHODS)}")
         self.alpha = alpha
         self.backend = backend
         self.loss = loss or ExactMatchLoss()
-        self.method_name = method
-        self._method: RiskControlMethod = _METHODS[method]()
+        if isinstance(method, RiskControlMethod):
+            self._method = method
+            self.method_name = getattr(method, "name", type(method).__name__)
+        else:
+            if method not in _METHODS:
+                raise ValueError(f"Unknown risk control method {method!r}; expected one of {list(_METHODS)}")
+            self.method_name = method
+            self._method = _METHODS[method]()
         self._monotonicity_tolerance = monotonicity_tolerance
         self._result: CalibrationResult | None = None
 
@@ -94,7 +105,21 @@ class Calibrator:
                 f"cannot be trusted with CRC as-is; see docs/monotonicity_reports."
             )
 
-        outcome = self._method.select(budget_grid, losses, self.alpha, bound=bound)
+        group_by = getattr(self._method, "group_by", None)
+        groups = None
+        if group_by is not None:
+            groups = []
+            for i, prompt in enumerate(calibration_set):
+                if group_by not in prompt.metadata:
+                    raise ValueError(
+                        f"Calibration prompt at index {i} is missing metadata[{group_by!r}], "
+                        f"required by group-conditional method {self.method_name!r}. Every "
+                        f"calibration prompt must carry this key -- silently bucketing missing "
+                        f"prompts together could hide a data-entry bug."
+                    )
+                groups.append(prompt.metadata[group_by])
+
+        outcome = self._method.select(budget_grid, losses, self.alpha, bound=bound, groups=groups)
 
         calibrated_at = datetime.now(timezone.utc)
         guarantee = render_guarantee(
@@ -106,6 +131,37 @@ class Calibrator:
             calibrated_at=calibrated_at,
             fell_back_to_max_budget=outcome.fell_back_to_max,
         )
+        group_results = None
+        if outcome.group_outcomes is not None:
+            n_min = minimum_calibration_size(self.alpha, bound)
+            group_results = {}
+            for group, go in outcome.group_outcomes.items():
+                group_key = str(group)
+                group_results[group_key] = GroupCalibrationResult(
+                    group=group_key,
+                    n_group=go.n_group,
+                    calibrated_budget=go.selected_budget,
+                    guarantee=render_group_guarantee(
+                        group=group_key,
+                        group_by=group_by,
+                        backend=self.backend.name,
+                        loss_fn=self.loss.name,
+                        alpha=self.alpha,
+                        budget=go.selected_budget,
+                        n_group=go.n_group,
+                        n_min=n_min,
+                        pooled_budget=outcome.selected_budget,
+                        calibrated_at=calibrated_at,
+                        fell_back_to_max_budget=go.fell_back_to_max,
+                        fell_back_to_global=go.fell_back_to_global,
+                    ),
+                    risk_curve=[
+                        RiskCurvePoint(budget=e.budget, empirical_loss=e.raw_risk, corrected_risk=e.corrected_risk)
+                        for e in go.risk_curve
+                    ],
+                    fell_back_to_max_budget=go.fell_back_to_max,
+                    fell_back_to_global=go.fell_back_to_global,
+                )
         self._result = CalibrationResult(
             backend=self.backend.name,
             loss_fn=self.loss.name,
@@ -119,6 +175,7 @@ class Calibrator:
                 for e in outcome.risk_curve
             ],
             fell_back_to_max_budget=outcome.fell_back_to_max,
+            group_results=group_results,
             calibration_set_hash=hash_calibration_set(calibration_set),
         )
         return self._result
@@ -197,7 +254,7 @@ class Calibrator:
         path: str | Path,
         backend: Backend | None = None,
         loss: Any = None,
-        method: str = "crc",
+        method: str | RiskControlMethod = "crc",
     ) -> "Calibrator":
         result = load_state(path)
         if backend is None:

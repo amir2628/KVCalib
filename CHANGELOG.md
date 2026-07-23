@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.3.0 (Phase 3)
+
+- `MondrianRiskControl` (`core/risk_control.py`): Mondrian-style group-conditional
+  risk control, calibrating a separate budget per group (via
+  `CalibrationPrompt.metadata`) instead of one pooled budget. Implemented as a
+  second `RiskControlMethod` -- `Calibrator`'s public API is unchanged; `method`
+  now also accepts a pre-built `RiskControlMethod` instance, the same way
+  `backend`/`loss` already work. A group below `minimum_calibration_size` falls
+  back to the pooled outcome rather than getting a fabricated per-group number
+  (`GroupOutcome.fell_back_to_global`). See
+  `docs/group_conditional_risk_control.md`.
+- **Analysis/reporting only, by design**: `risk_controlled_cache()` still serves
+  the single pooled `calibrated_budget` regardless of group; every per-group
+  guarantee string (`render_group_guarantee`) says so explicitly and scopes its
+  exchangeability claim to within-group traffic, not cross-group pooling.
+  Per-group routing at serve time is deferred to a later phase.
+- Group-conditional coverage validation
+  (`docs/coverage_validation/group_conditional_coverage.md`): real repeat-split
+  validation against the existing H2O + `multifieldqa_en` loss matrix, grouped by
+  context-length bucket (short/long, split at the median -- the task has no
+  subcategory field of its own; `hotpotqa` deliberately excluded as it's a
+  shifted distribution for the exchangeability negative control, not a second
+  group of one exchangeable population). Two real findings: at alpha=0.80 the
+  pooled budget (1782 tokens) fits neither group -- short-context prompts need
+  15% less, long-context prompts need 22% more; at alpha=0.05, `n_min=20`
+  exceeds the entire 17-member "long" group before any split is drawn, a
+  structural floor rather than unlucky sampling.
+
 ## 0.2.0 (Phase 2)
 
 - `SnapKVBackend`, `StreamingLLMBackend`: thin pass-throughs to `kvpress.SnapKVPress`
