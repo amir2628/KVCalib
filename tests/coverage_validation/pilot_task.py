@@ -173,6 +173,86 @@ def compute_or_load_loss_matrix(
     return losses, records
 
 
+def context_length_groups(records: list[dict[str, Any]], task_name: str) -> list[str]:
+    """Assign each cached record a "short"/"long" context-length-bucket label.
+
+    multifieldqa_en carries no task-subcategory field of its own (`all_classes` is
+    null -- that field is only populated for classification-style LongBench tasks),
+    so context length is the natural within-task grouping variable the project brief
+    points at ("task category or context-length bucket"). The cached loss-matrix
+    records only carry `{"task", "id"}` metadata (raw document text is not kept in
+    the cache), so this re-fetches the source LongBench task and joins by `_id` to
+    recover each record's real (untruncated) context length, then splits at the
+    median among the records actually present in the cached sample. This is valid
+    specifically because these caches were built with `require_full_context=True`
+    (see `test_known_task.py`/`test_cross_backend.py`): every record's full document
+    already fit under `max_doc_tokens`, so the raw context length is not a
+    truncation artifact.
+    """
+    source = {r["_id"]: r for r in _load_longbench_task(task_name)}
+    lengths = [len(source[r["metadata"]["id"]]["context"]) for r in records]
+    median = float(np.median(lengths))
+    return ["short" if length <= median else "long" for length in lengths]
+
+
+def group_conditional_repeat_split_outcomes(
+    losses: np.ndarray,
+    groups: list[Any],
+    budget_grid: list[int],
+    alpha: float,
+    n_splits: int,
+    calib_fraction: float,
+    seed: int,
+    group_by: str = "context_length_bucket",
+) -> list[dict[str, Any]]:
+    """Group-conditional analogue of `repeat_split_outcomes`: same repeat-split
+    protocol over one fixed, real loss matrix, but selecting with
+    `MondrianRiskControl` instead of plain CRC, so each split reports both the
+    pooled outcome and every group's own outcome (including whether that group fell
+    back to the pooled result for lacking enough of its own calibration data).
+
+    Returns one record per split: `pooled_selected_budget`, `pooled_fell_back_to_max`,
+    and `groups`, a `{group: {...}}` mapping with that group's calibration count,
+    selected budget, fallback flag, and the empirical loss measured on exactly the
+    held-out test prompts belonging to that group.
+    """
+    from kvcalib.core.risk_control import MondrianRiskControl
+
+    groups_arr = np.asarray(groups, dtype=object)
+    n = losses.shape[0]
+    n_calib = int(round(n * calib_fraction))
+    rng = np.random.default_rng(seed)
+    method = MondrianRiskControl(group_by=group_by)
+    records = []
+    for _ in range(n_splits):
+        perm = rng.permutation(n)
+        calib_idx, test_idx = perm[:n_calib], perm[n_calib:]
+        outcome = method.select(
+            budget_grid, losses[calib_idx], alpha, groups=list(groups_arr[calib_idx])
+        )
+        test_groups = groups_arr[test_idx]
+        group_results = {}
+        for group, go in outcome.group_outcomes.items():
+            group_test_idx = test_idx[test_groups == group]
+            if group_test_idx.size == 0:
+                continue
+            group_results[group] = {
+                "n_group_calib": go.n_group,
+                "selected_budget": go.selected_budget,
+                "fell_back_to_global": go.fell_back_to_global,
+                "n_test": int(group_test_idx.size),
+                "empirical_test_loss": float(losses[group_test_idx, go.selected_index].mean()),
+            }
+        records.append(
+            {
+                "pooled_selected_budget": outcome.selected_budget,
+                "pooled_fell_back_to_max": outcome.fell_back_to_max,
+                "groups": group_results,
+            }
+        )
+    return records
+
+
 def repeat_split_outcomes(
     losses: np.ndarray,
     budget_grid: list[int],
