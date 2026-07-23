@@ -37,7 +37,14 @@ class ExactMatchLoss:
     name = "exact_match"
     bound = 1.0
 
-    def __call__(self, generated: str, reference: str) -> float:
+    def __call__(self, generated: str, reference: str, full_budget_generated: str | None = None) -> float:
+        """`full_budget_generated` is accepted but unused: this loss measures
+        correctness against ground truth directly, not degradation relative to a
+        no-eviction baseline (see `MetricDegradationLoss` for that). It's part of the
+        signature so callers (`Calibrator._measure_losses`,
+        `pilot_task.compute_or_load_loss_matrix`) can invoke every registered loss the
+        same way regardless of which one is active.
+        """
         if reference is None:
             raise ValueError(
                 "ExactMatchLoss requires CalibrationPrompt.reference_answer to be set"

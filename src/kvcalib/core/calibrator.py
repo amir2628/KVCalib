@@ -164,13 +164,26 @@ class Calibrator:
                 raise ValueError("Could not infer a tokenizer from `model`; pass tokenizer=... explicitly")
             tokenizer = AutoTokenizer.from_pretrained(name_or_path)
 
+        max_budget = max(budget_grid)
         losses = np.zeros((len(calibration_set), len(budget_grid)), dtype=float)
         for i, prompt in enumerate(calibration_set):
+            # Computed once per prompt, reused as the no-eviction baseline for every
+            # budget's loss call -- `MetricDegradationLoss` needs it; `ExactMatchLoss`
+            # ignores it. `budget_grid` is sorted ascending, so max_budget is last.
+            full_budget_generated = generate_with_budget(
+                model, tokenizer, self.backend, max_budget, prompt.prompt, max_new_tokens=max_new_tokens
+            )
             for k, budget in enumerate(budget_grid):
-                generated = generate_with_budget(
-                    model, tokenizer, self.backend, budget, prompt.prompt, max_new_tokens=max_new_tokens
+                generated = (
+                    full_budget_generated
+                    if budget == max_budget
+                    else generate_with_budget(
+                        model, tokenizer, self.backend, budget, prompt.prompt, max_new_tokens=max_new_tokens
+                    )
                 )
-                losses[i, k] = self.loss(generated, prompt.reference_answer)
+                losses[i, k] = self.loss(
+                    generated, prompt.reference_answer, full_budget_generated=full_budget_generated
+                )
         return losses
 
     def save(self, path: str | Path) -> None:

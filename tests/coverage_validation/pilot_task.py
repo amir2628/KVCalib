@@ -95,6 +95,20 @@ def build_prompts(
     return prompts
 
 
+def _score_records(records: list[dict[str, Any]], budget_grid: list[int], loss_fn: Any) -> np.ndarray:
+    """Apply `loss_fn` to already-generated text, using the largest grid budget's
+    generation as the no-eviction baseline every loss call receives (ignored by
+    losses, such as `ExactMatchLoss`, that don't need one)."""
+    max_budget_key = str(max(budget_grid))
+    losses = np.zeros((len(records), len(budget_grid)))
+    for i, r in enumerate(records):
+        full_budget_generated = r["generations"][max_budget_key]
+        for k, budget in enumerate(budget_grid):
+            generated = r["generations"][str(budget)]
+            losses[i, k] = loss_fn(generated, r["reference"], full_budget_generated=full_budget_generated)
+    return losses
+
+
 def compute_or_load_loss_matrix(
     *,
     task_name: str,
@@ -108,6 +122,7 @@ def compute_or_load_loss_matrix(
     seed: int = 0,
     force: bool = False,
     require_full_context: bool = False,
+    loss: Any = None,
 ) -> tuple[np.ndarray, list[dict[str, Any]]]:
     """Real model + real `kvpress` backend loss matrix, cached to disk by content key.
 
@@ -115,14 +130,23 @@ def compute_or_load_loss_matrix(
     records[i] carries the reference answer, per-budget generations, and metadata
     for prompt i -- kept so the monotonicity report and README table can cite actual
     generations, not just aggregate numbers.
+
+    The cache key does not include the loss function: what's expensive and worth
+    caching is real model generation (backend/task/n/seed-dependent), not the loss
+    value, which is a cheap post-hoc function of already-generated text vs.
+    reference. `loss` defaults to `ExactMatchLoss()` for backward compatibility;
+    passing a different loss (e.g. `MetricDegradationLoss()`) against an
+    already-cached backend/task/n combination recomputes the loss matrix from the
+    cached generations instead of re-running the model.
     """
+    loss_fn = loss or ExactMatchLoss()
     CACHE_DIR.mkdir(exist_ok=True)
     tag = "full" if require_full_context else "trunc"
     cache_path = CACHE_DIR / f"{task_name}_{backend.name}_n{n}_maxdoc{max_doc_tokens}_{tag}_seed{seed}.json"
     if cache_path.exists() and not force:
         data = json.loads(cache_path.read_text())
         if data["budget_grid"] == list(budget_grid):
-            return np.array(data["losses"]), data["records"]
+            return _score_records(data["records"], budget_grid, loss_fn), data["records"]
 
     prompts = build_prompts(
         task_name,
@@ -132,22 +156,18 @@ def compute_or_load_loss_matrix(
         seed=seed,
         require_full_context=require_full_context,
     )
-    loss_fn = ExactMatchLoss()
-    losses = np.zeros((len(prompts), len(budget_grid)))
     records = []
-    for i, p in enumerate(prompts):
-        generations = {}
-        for k, budget in enumerate(budget_grid):
-            generated = generate_with_budget(
+    for p in prompts:
+        generations = {
+            str(budget): generate_with_budget(
                 model, tokenizer, backend, budget, p.prompt, max_new_tokens=max_new_tokens
             )
-            losses[i, k] = loss_fn(generated, p.reference_answer)
-            generations[str(budget)] = generated
+            for budget in budget_grid
+        }
         records.append(
             {"reference": p.reference_answer, "generations": generations, "metadata": p.metadata}
         )
 
-    cache_path.write_text(
-        json.dumps({"budget_grid": list(budget_grid), "losses": losses.tolist(), "records": records}, indent=2)
-    )
+    losses = _score_records(records, budget_grid, loss_fn)
+    cache_path.write_text(json.dumps({"budget_grid": list(budget_grid), "records": records}, indent=2))
     return losses, records
