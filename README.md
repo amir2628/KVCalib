@@ -12,9 +12,19 @@ heuristic, not a fork of `kvpress`, and not a competitor to it. See
 the guarantee does and doesn't promise, including how it differs from H2O's own
 approximation-ratio guarantee.
 
-**Status**: Phase 1 (single backend -- H2O -- single loss -- exact-match). See the
-project roadmap in this repo's history for Phases 2-4 (multi-backend generalization,
-drift monitoring, group-conditional coverage, telemetry).
+**Status**: Phase 2 complete. Multi-backend: H2O, SnapKV, and StreamingLLM are all
+validated (monotonicity + repeat-split coverage) on exact-match loss; `PyramidKV` is
+implemented but documented as excluded on non-CUDA hardware (see
+[`docs/monotonicity_reports/pyramidkv_exact_match.md`](docs/monotonicity_reports/pyramidkv_exact_match.md)).
+Cross-backend comparison: SnapKV achieves the smallest certified budget at alpha=0.80
+(see [Cross-backend comparison](#cross-backend-comparison)). Metric-degradation loss
+is implemented but **parked**, not validated -- its own monotonicity check failed on
+real data (see
+[`docs/monotonicity_reports/h2o_metric_degradation.md`](docs/monotonicity_reports/h2o_metric_degradation.md)).
+An ACI-based drift monitor (`kvcalib.monitor.aci`) is implemented and validated
+against a real distribution shift (see [Negative controls](#negative-controls)).
+See [`KVCALIB_PROJECT_SPEC.md`](KVCALIB_PROJECT_SPEC.md) for Phase 3/4 scope
+(group-conditional coverage, monitoring integrations, streaming recalibration).
 
 ## Install
 

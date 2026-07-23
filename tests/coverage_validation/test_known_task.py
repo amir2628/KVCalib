@@ -106,7 +106,27 @@ def test_repeat_split_coverage_tracks_alpha(model_and_tokenizer):
                 "n_splits": N_SPLITS,
                 "n_calib": n_calib,
                 "n_test": losses.shape[0] - n_calib,
-                "pass": bool(empirical.mean() <= alpha + 2 * empirical.std() / np.sqrt(N_SPLITS) + 0.05),
+                # `empirical.mean()` is itself a Monte Carlo estimate of the true
+                # expected realized loss, over N_SPLITS repeat-splits -- so the
+                # comparison to `alpha` needs to allow for *that* estimate's own
+                # sampling error, not slack in CRC's guarantee itself (the guarantee
+                # is already fully accounted for in how `lambda_hat` was selected;
+                # nothing here should need to loosen it further). `2 * std / sqrt(n)`
+                # is the standard ~95% CI half-width for that estimate. An earlier
+                # version of this line added a flat, unexplained "+ 0.05" on top of
+                # this margin; checking directly (against known_task_report.json's
+                # already-recorded numbers) showed it never once changed which rows
+                # passed -- it was pure unexercised slack, not a needed correction --
+                # so it's removed rather than kept "just in case". One caveat this
+                # margin does NOT cover: repeat-splits are resampled without
+                # replacement from the same fixed 39-prompt pool rather than drawn
+                # fresh and independently each time, so `empirical.std()` likely
+                # understates the true sampling variance somewhat (splits share
+                # data and aren't fully independent) -- the same repeat-split
+                # protocol the CRC/RCPS papers themselves use for empirical
+                # validation, not something specific to this implementation, but
+                # worth naming rather than treating this margin as exact.
+                "pass": bool(empirical.mean() <= alpha + 2 * empirical.std() / np.sqrt(N_SPLITS)),
             }
         )
 
