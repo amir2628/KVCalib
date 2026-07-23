@@ -127,13 +127,24 @@ def check_minimum_calibration_size(n: int, alpha: float, bound: float = 1.0) -> 
         )
 
 
-def exchangeability_caveat(calibrated_at_note: str = "") -> str:
-    """Plain-language caveat every guarantee string must carry."""
+def exchangeability_caveat(
+    calibrated_at_note: str = "",
+    population: str = "the calibration set was drawn from",
+) -> str:
+    """Plain-language caveat every guarantee string must carry.
+
+    `population` describes what "the same population" means for this guarantee --
+    the pooled calibration set by default. Group-conditional guarantees
+    (`core.result.render_group_guarantee`) pass a group-scoped description instead,
+    so this sentence never implies more than within-group exchangeability for a
+    per-group guarantee -- it says nothing about different groups being
+    exchangeable with each other.
+    """
     note = f" {calibrated_at_note}" if calibrated_at_note else ""
     return (
         "This guarantee holds only if calibration and live traffic are exchangeable "
-        "(informally: live prompts look like a random draw from the same population "
-        f"the calibration set was drawn from).{note} If your serving workload shifts "
+        f"(informally: live prompts look like a random draw from the same population "
+        f"{population}).{note} If your serving workload shifts "
         "(new task type, longer documents, a different model), recalibrate on a fresh "
         "representative batch -- the guarantee does not self-update."
     )
