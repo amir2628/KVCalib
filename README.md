@@ -43,11 +43,22 @@ detail and `CHANGELOG.md` for the versioned history.
 pip install "kvcalib[kvpress]"
 ```
 
-Not yet published to PyPI -- until the first release goes out, install from a
-checkout instead:
+This is the recommended install -- not the bare `kvcalib` PyPI's UI shows by
+default. `kvpress`/`transformers`/`torch` are deliberately optional
+dependencies: calibration and deployment require actually running a model,
+since there is no synthetic substitute for "run the model," the same
+evidentiary standard this project uses throughout (see Coverage validation
+below). Installing bare `kvcalib` and then trying to use any backend hits an
+`ImportError` the first time it's actually exercised. The core calibration math
+(`kvcalib.core`) has no such dependency and can be used standalone (e.g.
+against precomputed loss curves) if you genuinely don't need a backend --
+otherwise, install the extra.
+
+Installing from source (for contributing, or to track `main` ahead of a
+release):
 
 ```bash
-pip install -e ".[kvpress]"   # from a checkout, until the PyPI release is published
+pip install -e ".[kvpress]"   # from a checkout
 ```
 
 **Known upstream issue on Python 3.13**: `kvpress` 0.5.4 (latest as of this writing)
