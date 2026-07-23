@@ -28,5 +28,24 @@
     "fell_back_to_max_budget": false,
     "realized_loss_on_shifted_distribution": 0.8666666666666667,
     "guarantee_broken_as_expected": true
+  },
+  "drift_monitor": {
+    "calibrated_on": "multifieldqa_en",
+    "tested_on": "hotpotqa",
+    "alpha": 0.8,
+    "calibrated_budget": 1024,
+    "gamma": 0.1,
+    "drift_margin": 0.25,
+    "in_control_replay": {
+      "n": 39,
+      "raised": false,
+      "trip_step": null
+    },
+    "shifted_replay": {
+      "n": 60,
+      "raised": true,
+      "trip_step": 28
+    },
+    "naive_cumulative_mean_durably_exceeds_alpha_at_step": 6
   }
 }
